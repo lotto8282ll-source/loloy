@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FFRS WIN - เดิมพัน </title>
+    <title>FFRS WIN - เดิมพันฟีฟาย</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -16,48 +16,48 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap');
         
         * {
             font-family: 'Kanit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .font-cyber {
             font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
         }
 
         body {
             background-color: #030712;
             color: #f1f5f9;
             background-image: 
-                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.15) 0px, transparent 50%),
-                radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.12) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.10) 0px, transparent 50%);
             background-attachment: fixed;
         }
 
+        /* Glassmorphism Cards */
         .glass-card {
-            background: rgba(15, 23, 42, 0.80);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
 
         .glass-card-neon {
-            background: rgba(10, 15, 30, 0.88);
-            backdrop-filter: blur(24px);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.18), inset 0 0 15px rgba(6, 182, 212, 0.08);
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.12), inset 0 0 15px rgba(6, 182, 212, 0.05);
         }
 
-        .text-glow-cyan {
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.8), 0 0 20px rgba(6, 182, 212, 0.4);
-        }
-
-        .text-glow-rose {
-            text-shadow: 0 0 10px rgba(244, 63, 94, 0.8), 0 0 20px rgba(244, 63, 94, 0.4);
-        }
+        /* Glowing Effects */
+        .text-glow-cyan { text-shadow: 0 0 12px rgba(6, 182, 212, 0.7); }
+        .text-glow-rose { text-shadow: 0 0 12px rgba(244, 63, 94, 0.7); }
+        .text-glow-amber { text-shadow: 0 0 12px rgba(245, 158, 11, 0.7); }
 
         .animated-pulse-border {
             position: relative;
@@ -81,6 +81,7 @@
             100% { background-position: 0% 50%; }
         }
 
+        /* Sidebar Navigation Drawer */
         .sidebar-right {
             position: fixed;
             top: 0;
@@ -91,26 +92,19 @@
             z-index: 60;
             transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .sidebar-right.open {
-            right: 0;
-        }
+        .sidebar-right.open { right: 0; }
 
-        .scrollbar-custom::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        .scrollbar-custom::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 9999px;
-        }
+        .scrollbar-custom::-webkit-scrollbar { width: 5px; height: 5px; }
+        .scrollbar-custom::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
 
+        /* SweetAlert2 Modal Custom Style */
         .swal2-popup {
             background: #090d16 !important;
             border: 1px solid rgba(6, 182, 212, 0.4) !important;
             border-radius: 2rem !important;
             color: #f1f5f9 !important;
             padding: 1.5rem !important;
-            box-shadow: 0 0 35px rgba(6, 182, 212, 0.2) !important;
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.25) !important;
         }
         .swal2-title {
             color: #38bdf8 !important;
@@ -134,6 +128,16 @@
         }
         .bottom-nav-item.active i {
             filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+        }
+
+        /* Custom Team Card Glow Hover */
+        .team-card-blue:hover {
+            border-color: rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+        .team-card-red:hover {
+            border-color: rgba(244, 63, 94, 0.8);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
         }
     </style>
 </head>
@@ -190,7 +194,7 @@
         </div>
     </header>
 
-    <!-- ANNOUNCEMENT BAR (แสดงเฉพาะที่แอดมินกรอกเท่านั้น) -->
+    <!-- ANNOUNCEMENT BAR -->
     <div id="announcementBarContainer" class="bg-slate-950/90 border-b border-slate-800/80 py-2 px-4 text-xs text-amber-300 font-medium flex items-center gap-2 overflow-hidden shadow-inner hidden">
         <span class="px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold rounded-lg text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
             <i class="fa-solid fa-bullhorn text-amber-400 animate-bounce"></i> ประกาศ
@@ -265,7 +269,7 @@
 
         <!-- AUTH SCREEN (LOGIN / REGISTER) -->
         <div id="viewAuth" class="max-w-md mx-auto py-6">
-            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 border border-cyan-500/30 neon-glow-cyan">
+            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 border border-cyan-500/30">
                 <div class="text-center space-y-2">
                     <div class="w-16 h-16 bg-gradient-to-tr from-cyan-500 via-blue-600 to-amber-500 rounded-3xl mx-auto flex items-center justify-center text-slate-950 text-3xl font-black shadow-lg shadow-cyan-500/30">
                         <i class="fa-solid fa-shield-halved"></i>
@@ -360,7 +364,7 @@
                 </div>
             </div>
 
-            <!-- SECTION 1: DASHBOARD STATS (แดชบอร์ดสรุปสถิติ) -->
+            <!-- SECTION 1: DASHBOARD STATS -->
             <div class="space-y-3">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-chart-pie text-cyan-400 text-lg"></i>
@@ -421,7 +425,7 @@
                 </div>
             </div>
 
-            <!-- SECTION 2: ANNOUNCEMENTS (ประกาศข่าวสารในหน้าหลัก) -->
+            <!-- SECTION 2: ANNOUNCEMENTS -->
             <div class="space-y-3 pt-2">
                 <div class="flex justify-between items-center">
                     <div class="flex items-center gap-2">
@@ -433,14 +437,12 @@
                     </button>
                 </div>
                 
-                <div id="homeAnnouncementsList" class="space-y-3">
-                    <!-- Announcements loaded dynamically -->
-                </div>
+                <div id="homeAnnouncementsList" class="space-y-3"></div>
             </div>
 
         </div>
 
-        <!-- VIEW 2: หน้าเดิมพัน (REDESIGNED VIBRANT MATCH CARDS & SINGLE-SIDE BET LOCK) -->
+        <!-- VIEW 2: หน้าเดิมพัน (UPGRADED E-SPORTS BETTING MATCH CARDS) -->
         <div id="viewBetting" class="user-view hidden space-y-6">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-950/90 p-5 rounded-3xl border border-slate-800/80 shadow-xl backdrop-blur-md">
                 <div>
@@ -450,10 +452,10 @@
                     <p class="text-xs text-slate-400 mt-1">สามารถเข้าเลขห้องเพื่อเข้าชมการเเข่งขัน (เลือกแทงได้เพียง 1 ฝั่งต่อห้อง)</p>
                 </div>
 
-                <div class="flex bg-slate-900 p-1 rounded-2xl border border-slate-800 text-xs font-bold w-full sm:w-auto">
-                    <button onclick="setMatchFilter('ALL')" id="btnFilterAll" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition">ทั้งหมด</button>
-                    <button onclick="setMatchFilter('OPEN')" id="btnFilterOpen" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition">กำลังเปิดรับ</button>
-                    <button onclick="setMatchFilter('CLOSED')" id="btnFilterClosed" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition">ปิดรับเดิมพัน</button>
+                <div class="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 text-xs font-bold w-full sm:w-auto">
+                    <button onclick="setMatchFilter('ALL')" id="btnFilterAll" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition font-bold">ทั้งหมด</button>
+                    <button onclick="setMatchFilter('OPEN')" id="btnFilterOpen" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold">กำลังเปิดรับ</button>
+                    <button onclick="setMatchFilter('CLOSED')" id="btnFilterClosed" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold">ปิดรับเดิมพัน</button>
                 </div>
             </div>
 
@@ -989,14 +991,14 @@
 
         function setMatchFilter(filter) {
             activeMatchFilter = filter;
-            document.getElementById('btnFilterAll').className = filter === 'ALL' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
-            document.getElementById('btnFilterOpen').className = filter === 'OPEN' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
-            document.getElementById('btnFilterClosed').className = filter === 'CLOSED' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-rose-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
+            document.getElementById('btnFilterAll').className = filter === 'ALL' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition font-bold" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold";
+            document.getElementById('btnFilterOpen').className = filter === 'OPEN' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 transition font-bold" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold";
+            document.getElementById('btnFilterClosed').className = filter === 'CLOSED' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-rose-500 text-slate-950 transition font-bold" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold";
             
             renderUserMatches();
         }
 
-        // --- RENDER BETTING MATCHES ---
+        // --- RENDER BETTING MATCHES (REDESIGNED FOR MAXIMUM VISUAL IMPACT & UX) ---
         function renderUserMatches() {
             const container = document.getElementById('userMatchesList');
             container.innerHTML = '';
@@ -1025,7 +1027,7 @@
                 const isOpen = m.status === 'OPEN';
                 const roomId = m.roomId || 'รอเปิดห้อง';
                 const roomPass = m.roomPass || 'รอเปิดห้อง';
-                const activityTitle = m.title || m.activityName || 'รายการแข่งขัน E-Sports';
+                const activityTitle = m.title || m.activityName || 'รายการแข่งขัน';
 
                 const myBetsOnMatch = Object.values(userBetsData).filter(b => b.matchId === id);
                 let myBetSide = null;
@@ -1036,123 +1038,153 @@
                     myBetTotalAmount = myBetsOnMatch.reduce((sum, item) => sum + parseFloat(item.amount || 0), 0);
                 }
 
+                // Team Blue Action Button
                 let p1ButtonHtml = '';
                 if (myBetSide === 'p1') {
                     p1ButtonHtml = `
                         <button onclick="triggerBetPopup('${id}', 'p1', '${m.player1}', ${m.p1Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                            class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/30 active:scale-[0.98] font-cyber uppercase tracking-wider border-2 border-emerald-300">
-                            ✓ แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
+                            class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/25 active:scale-95 font-cyber uppercase tracking-wider border-2 border-emerald-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-check text-sm"></i> แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
                         </button>`;
                 } else if (myBetSide === 'p2') {
                     p1ButtonHtml = `
-                        <button disabled class="w-full py-2.5 bg-slate-900/80 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed">
-                            <i class="fa-solid fa-lock"></i> แทง Red แล้ว
+                        <button disabled class="w-full py-3 bg-slate-900/90 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed opacity-60">
+                            <i class="fa-solid fa-lock text-slate-600"></i> แทงฝั่ง RED แล้ว
                         </button>`;
                 } else {
                     p1ButtonHtml = `
                         <button onclick="triggerBetPopup('${id}', 'p1', '${m.player1}', ${m.p1Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                            class="w-full py-2.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black rounded-xl text-xs transition shadow-md shadow-sky-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider">
-                            ${isOpen ? 'แทง ' + m.player1 : 'ปิดรับ'}
+                            class="w-full py-3 bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-600 hover:brightness-110 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-sky-500/20 active:scale-95 disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-bolt"></i> ${isOpen ? 'เดิมพัน ' + m.player1 : 'ปิดรับเดิมพัน'}
                         </button>`;
                 }
 
+                // Team Red Action Button
                 let p2ButtonHtml = '';
                 if (myBetSide === 'p2') {
                     p2ButtonHtml = `
                         <button onclick="triggerBetPopup('${id}', 'p2', '${m.player2}', ${m.p2Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                            class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/30 active:scale-[0.98] font-cyber uppercase tracking-wider border-2 border-emerald-300">
-                            ✓ แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
+                            class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/25 active:scale-95 font-cyber uppercase tracking-wider border-2 border-emerald-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-check text-sm"></i> แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
                         </button>`;
                 } else if (myBetSide === 'p1') {
                     p2ButtonHtml = `
-                        <button disabled class="w-full py-2.5 bg-slate-900/80 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed">
-                            <i class="fa-solid fa-lock"></i> แทง Blue แล้ว
+                        <button disabled class="w-full py-3 bg-slate-900/90 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed opacity-60">
+                            <i class="fa-solid fa-lock text-slate-600"></i> แทงฝั่ง BLUE แล้ว
                         </button>`;
                 } else {
                     p2ButtonHtml = `
                         <button onclick="triggerBetPopup('${id}', 'p2', '${m.player2}', ${m.p2Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                            class="w-full py-2.5 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-black rounded-xl text-xs transition shadow-md shadow-rose-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider">
-                            ${isOpen ? 'แทง ' + m.player2 : 'ปิดรับ'}
+                            class="w-full py-3 bg-gradient-to-r from-rose-500 via-pink-500 to-red-600 hover:brightness-110 text-white font-black rounded-xl text-xs transition shadow-lg shadow-rose-500/20 active:scale-95 disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-bolt"></i> ${isOpen ? 'เดิมพัน ' + m.player2 : 'ปิดรับเดิมพัน'}
                         </button>`;
                 }
 
                 container.innerHTML += `
-                    <div class="glass-card-neon p-4 md:p-5 rounded-3xl space-y-4 border border-cyan-500/30 relative">
+                    <div class="glass-card-neon p-4 md:p-6 rounded-3xl space-y-4 border border-cyan-500/30 relative overflow-hidden">
+                        
+                        <!-- MATCH HEADER BAR -->
                         <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800/80 pb-3">
-                            <h3 class="text-lg md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-400 to-rose-400 font-cyber tracking-wide">
-                                ${activityTitle}
-                            </h3>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-[10px] font-cyber font-black rounded-lg uppercase tracking-wider">
+                                    MATCH #108
+                                </span>
+                                <h3 class="text-base md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-400 to-rose-400 font-cyber tracking-wide">
+                                    ${activityTitle}
+                                </h3>
+                            </div>
 
                             <div class="flex items-center gap-2">
                                 <span class="px-3 py-1 text-xs font-bold rounded-xl border ${isOpen ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'} flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}"></span>
-                                    ${isOpen ? 'เปิดเดิมพัน' : 'ปิดรับเดิมพัน'}
+                                    <span class="w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 animate-ping' : 'bg-rose-500'}"></span>
+                                    ${isOpen ? 'เปิดรับเดิมพัน' : 'ปิดรับเดิมพัน'}
                                 </span>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center justify-between bg-slate-950/80 px-3.5 py-2 rounded-2xl border border-slate-800 text-xs font-mono">
-                            <div class="flex items-center gap-2">
+                        <!-- ROOM & PASS CREDENTIALS -->
+                        <div class="grid grid-cols-2 gap-2 bg-slate-950/90 p-2.5 rounded-2xl border border-slate-800/80 text-xs font-mono">
+                            <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900/60 rounded-xl border border-slate-800">
                                 <span class="text-slate-400 font-bold">เลขห้อง:</span>
-                                <span class="text-cyan-400 font-black">${roomId}</span>
-                                ${roomId !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomId}', 'เลขห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
+                                <div class="flex items-center gap-2">
+                                    <span class="text-cyan-400 font-black">${roomId}</span>
+                                    ${roomId !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomId}', 'เลขห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900/60 rounded-xl border border-slate-800">
                                 <span class="text-slate-400 font-bold">รหัสผ่าน:</span>
-                                <span class="text-cyan-400 font-black">${roomPass}</span>
-                                ${roomPass !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomPass}', 'รหัสห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
+                                <div class="flex items-center gap-2">
+                                    <span class="text-cyan-400 font-black">${roomPass}</span>
+                                    ${roomPass !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomPass}', 'รหัสห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
+                                </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3 relative pt-1">
-                            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-slate-950 border-2 border-cyan-400 rounded-full flex items-center justify-center font-black text-cyan-300 text-[10px] shadow-lg shadow-cyan-500/20 z-10 font-cyber">
+                        <!-- MATCH VS CARDS (TEAM BLUE VS TEAM RED) -->
+                        <div class="grid grid-cols-2 gap-3 md:gap-4 relative pt-2">
+                            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-slate-950 border-2 border-cyan-400 rounded-full flex items-center justify-center font-black text-cyan-300 text-xs shadow-xl shadow-cyan-500/30 z-10 font-cyber">
                                 VS
                             </div>
 
-                            <div class="bg-gradient-to-b from-sky-950/80 via-slate-900 to-slate-950 p-3.5 md:p-4 rounded-2xl border border-sky-500/50 flex flex-col justify-between space-y-3 relative overflow-hidden group hover:border-sky-300 transition">
-                                <div class="space-y-1 text-left">
-                                    <span class="text-[9px] font-cyber font-black text-sky-400 uppercase tracking-widest bg-sky-500/20 px-2 py-0.5 rounded border border-sky-500/30 inline-block">TEAM BLUE</span>
-                                    <h4 class="text-base md:text-lg font-black text-sky-300 text-glow-cyan truncate mt-0.5 tracking-wide">${m.player1}</h4>
-                                    
-                                    <div class="flex justify-between items-baseline pt-1">
-                                        <span class="text-[10px] text-slate-400 font-bold">อัตราจ่าย:</span>
-                                        <span class="text-base md:text-lg font-mono font-black text-sky-400">x${m.p1Multiplier}</span>
+                            <!-- TEAM BLUE -->
+                            <div class="team-card-blue bg-gradient-to-b from-sky-950/80 via-slate-900/90 to-slate-950 p-3.5 md:p-5 rounded-2xl border border-sky-500/40 flex flex-col justify-between space-y-4 transition-all duration-300 relative overflow-hidden">
+                                <div class="space-y-2 text-left">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[9px] font-cyber font-black text-sky-400 uppercase tracking-widest bg-sky-500/20 px-2 py-0.5 rounded border border-sky-500/30">น้ำเงิน</span>
+                                        <span class="text-xs font-mono font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">x${m.p1Multiplier}</span>
                                     </div>
-                                    <div class="flex justify-between items-baseline text-[10px] text-slate-400 border-t border-sky-500/20 pt-1">
-                                        <span>ยอดรวมฝั่งนี้:</span>
-                                        <span class="font-mono text-sky-300 font-bold">฿${p1Total.toLocaleString()}</span>
+                                    
+                                    <h4 class="text-base md:text-2xl font-black text-sky-300 text-glow-cyan truncate font-cyber tracking-wide">${m.player1}</h4>
+
+                                    <div class="border-t border-sky-500/20 pt-2 space-y-1">
+                                        <div class="flex justify-between items-baseline text-[10px] md:text-xs">
+                                            <span class="text-slate-400 font-bold">อัตราจ่าย:</span>
+                                            <span class="font-mono font-black text-sky-400">x${m.p1Multiplier}</span>
+                                        </div>
+                                        <div class="flex justify-between items-baseline text-[10px] md:text-xs">
+                                            <span class="text-slate-400 font-bold">พูลเดิมพัน:</span>
+                                            <span class="font-mono text-sky-300 font-bold">฿${p1Total.toLocaleString()}</span>
+                                        </div>
                                     </div>
                                 </div>
                                 ${p1ButtonHtml}
                             </div>
 
-                            <div class="bg-gradient-to-b from-rose-950/80 via-slate-900 to-slate-950 p-3.5 md:p-4 rounded-2xl border border-rose-500/50 flex flex-col justify-between space-y-3 relative overflow-hidden group hover:border-rose-300 transition">
-                                <div class="space-y-1 text-right">
-                                    <span class="text-[9px] font-cyber font-black text-rose-400 uppercase tracking-widest bg-rose-500/20 px-2 py-0.5 rounded border border-rose-500/30 inline-block">TEAM RED</span>
-                                    <h4 class="text-base md:text-lg font-black text-rose-400 text-glow-rose truncate mt-0.5 tracking-wide">${m.player2}</h4>
-
-                                    <div class="flex justify-between items-baseline pt-1">
-                                        <span class="text-[10px] text-slate-400 font-bold">อัตราจ่าย:</span>
-                                        <span class="text-base md:text-lg font-mono font-black text-rose-400">x${m.p2Multiplier}</span>
+                            <!-- TEAM RED -->
+                            <div class="team-card-red bg-gradient-to-b from-rose-950/80 via-slate-900/90 to-slate-950 p-3.5 md:p-5 rounded-2xl border border-rose-500/40 flex flex-col justify-between space-y-4 transition-all duration-300 relative overflow-hidden">
+                                <div class="space-y-2 text-right">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs font-mono font-black text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">x${m.p2Multiplier}</span>
+                                        <span class="text-[9px] font-cyber font-black text-rose-400 uppercase tracking-widest bg-rose-500/20 px-2 py-0.5 rounded border border-rose-500/30">เเดง</span>
                                     </div>
-                                    <div class="flex justify-between items-baseline text-[10px] text-slate-400 border-t border-rose-500/20 pt-1">
-                                        <span>ยอดรวมฝั่งนี้:</span>
-                                        <span class="font-mono text-rose-300 font-bold">฿${p2Total.toLocaleString()}</span>
+
+                                    <h4 class="text-base md:text-2xl font-black text-rose-400 text-glow-rose truncate font-cyber tracking-wide">${m.player2}</h4>
+
+                                    <div class="border-t border-rose-500/20 pt-2 space-y-1">
+                                        <div class="flex justify-between items-baseline text-[10px] md:text-xs">
+                                            <span class="font-mono font-black text-rose-400">x${m.p2Multiplier}</span>
+                                            <span class="text-slate-400 font-bold">อัตราจ่าย:</span>
+                                        </div>
+                                        <div class="flex justify-between items-baseline text-[10px] md:text-xs">
+                                            <span class="font-mono text-rose-300 font-bold">฿${p2Total.toLocaleString()}</span>
+                                            <span class="text-slate-400 font-bold">พูลเดิมพัน:</span>
+                                        </div>
                                     </div>
                                 </div>
                                 ${p2ButtonHtml}
                             </div>
                         </div>
 
-                        <div class="space-y-1 pt-1">
-                            <div class="flex justify-between items-center text-[10px] font-bold">
+                        <!-- BET POOL PERCENTAGE BAR -->
+                        <div class="space-y-1 pt-2">
+                            <div class="flex justify-between items-center text-[11px] font-bold">
                                 <span class="text-sky-400 font-mono">${p1Pct}%</span>
-                                <span class="text-slate-500 text-[9px]">สัดส่วนเงินเดิมพันสองฝั่ง</span>
+                                <span class="text-slate-500 text-[10px] uppercase font-cyber tracking-wider">เปอร์เซ็นการวางเดิมพัน</span>
                                 <span class="text-rose-400 font-mono">${p2Pct}%</span>
                             </div>
-                            <div class="w-full bg-slate-950 p-0.5 rounded-full border border-slate-800 flex overflow-hidden h-2.5">
-                                <div class="h-full rounded-l-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-500" style="width: ${p1Pct}%"></div>
-                                <div class="h-full rounded-r-full bg-gradient-to-r from-rose-500 to-red-500 transition-all duration-500" style="width: ${p2Pct}%"></div>
+                            <div class="w-full bg-slate-950 p-0.5 rounded-full border border-slate-800 flex overflow-hidden h-3 shadow-inner">
+                                <div class="h-full rounded-l-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-500 shadow-lg shadow-cyan-500/50" style="width: ${p1Pct}%"></div>
+                                <div class="h-full rounded-r-full bg-gradient-to-r from-rose-500 to-red-500 transition-all duration-500 shadow-lg shadow-rose-500/50" style="width: ${p2Pct}%"></div>
                             </div>
                         </div>
                     </div>`;
@@ -1192,7 +1224,6 @@
                 return;
             }
 
-            // แสดงเฉพาะประกาศ 3 รายการล่าสุดในหน้าหลัก
             list.slice(0, 3).forEach(ann => {
                 const dateStr = ann.createdAt ? new Date(ann.createdAt).toLocaleString('th-TH') : 'อัปเดตล่าสุด';
                 container.innerHTML += `
@@ -1239,7 +1270,7 @@
             });
         }
 
-        // --- BET POPUP MODAL WITH SINGLE-SIDE VALIDATION ---
+        // --- UPGRADED BET POPUP MODAL WITH HIGH-TECH BET SLIP & SINGLE-SIDE VALIDATION ---
         function triggerBetPopup(matchId, side, teamName, odds) {
             if (!userData) return Swal.fire('แจ้งเตือน', 'กรุณาเข้าสู่ระบบก่อนทำการเดิมพัน', 'warning');
 
@@ -1255,39 +1286,43 @@
             const isP1 = side === 'p1';
 
             Swal.fire({
-                title: `<span class="${isP1 ? 'text-sky-400' : 'text-rose-400'} font-cyber">เดิมพันฝั่ง: ${teamName}</span>`,
+                title: `<div class="text-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-cyber block mb-1">E-SPORTS BET SLIP</span>
+                    <span class="${isP1 ? 'text-sky-400' : 'text-rose-400'} font-cyber text-2xl font-black">เดิมพันฝั่ง: ${teamName}</span>
+                </div>`,
                 html: `
                     <div class="space-y-4 text-left text-sm py-2">
-                        <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 flex justify-between items-center">
-                            <span class="text-slate-400 font-bold">อัตราคูณจ่าย (Odds):</span>
-                            <span class="font-mono font-black text-amber-400 text-lg">x${odds}</span>
-                        </div>
-
-                        <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 flex justify-between items-center">
-                            <span class="text-slate-400 font-bold">เครดิตของคุณ:</span>
-                            <span class="font-mono font-bold text-emerald-400">฿${userBal.toLocaleString()}</span>
-                        </div>
-
-                        <div>
-                            <label class="text-xs text-slate-300 font-bold block mb-1 text-center">ระบุยอดเงินแทง (บาท)</label>
-                            <input id="swalBetInput" type="number" min="1" max="${userBal}" placeholder="0" class="swal2-input" oninput="calculateBetPayout(${odds})">
-                            
-                            <div class="grid grid-cols-4 gap-2 mt-3">
-                                <button type="button" onclick="addQuickBet(100, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+100</button>
-                                <button type="button" onclick="addQuickBet(500, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+500</button>
-                                <button type="button" onclick="addQuickBet(1000, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+1,000</button>
-                                <button type="button" onclick="setAllInBet(${odds}, ${userBal})" class="py-2 bg-amber-500/20 text-amber-400 text-xs font-mono font-bold rounded-xl border border-amber-500/40">แทงหมดตัว</button>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900/90 p-3 rounded-2xl border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">อัตราจ่าย (Odds)</span>
+                                <span class="font-mono font-black text-amber-400 text-xl">x${odds}</span>
+                            </div>
+                            <div class="bg-slate-900/90 p-3 rounded-2xl border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">เครดิตของคุณ</span>
+                                <span class="font-mono font-bold text-emerald-400 text-xl">฿${userBal.toLocaleString()}</span>
                             </div>
                         </div>
 
-                        <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl text-center space-y-1">
-                            <span class="text-xs text-slate-300 block font-bold">หากชนะจะได้รับเงินรางวัลรวม</span>
-                            <span id="swalPayoutCalc" class="text-3xl font-mono font-black text-amber-400 block">฿0.00</span>
+                        <div>
+                            <label class="text-xs text-slate-300 font-bold block mb-1 text-center">ระบุจำนวนเงินเดิมพัน (บาท)</label>
+                            <input id="swalBetInput" type="number" min="1" max="${userBal}" placeholder="0" class="swal2-input" oninput="calculateBetPayout(${odds})">
+                            
+                            <div class="grid grid-cols-4 gap-2 mt-3">
+                                <button type="button" onclick="addQuickBet(100, ${odds}, ${userBal})" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30 transition active:scale-95">+100</button>
+                                <button type="button" onclick="addQuickBet(500, ${odds}, ${userBal})" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30 transition active:scale-95">+500</button>
+                                <button type="button" onclick="addQuickBet(1000, ${odds}, ${userBal})" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30 transition active:scale-95">+1,000</button>
+                                <button type="button" onclick="setAllInBet(${odds}, ${userBal})" class="py-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 text-xs font-mono font-bold rounded-xl border border-amber-500/40 transition active:scale-95">แทงหมดตัว</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-amber-950/40 via-slate-900 to-amber-950/40 border border-amber-500/30 p-4 rounded-2xl text-center space-y-1 shadow-inner">
+                            <span class="text-xs text-amber-300/80 block font-bold uppercase tracking-wider">ประมาณการเงินรางวัลชนะเดิมพัน</span>
+                            <span id="swalPayoutCalc" class="text-3xl font-mono font-black text-amber-400 block text-glow-amber">฿0.00</span>
                         </div>
                     </div>
                 `,
                 showCancelButton: true,
-                confirmButtonText: '⚡ ยืนยันเดิมพัน',
+                confirmButtonText: '⚡ ยืนยันการเดิมพัน',
                 cancelButtonText: 'ยกเลิก',
                 confirmButtonColor: isP1 ? '#0284c7' : '#e11d48',
                 cancelButtonColor: '#334155',
@@ -1428,7 +1463,6 @@
             }
         }
 
-        // --- FIXED LOGOUT FUNCTION (แก้ไขปุ่มออกจากระบบด้วย SweetAlert2) ---
         async function handleLogout() {
             const res = await Swal.fire({
                 title: 'ออกจากระบบ',
