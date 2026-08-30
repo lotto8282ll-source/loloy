@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FF-เดิมพัน</title>
+    <title>FFRS WIN - เดิมพัน </title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -16,23 +16,47 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap');
         
         * {
             font-family: 'Kanit', sans-serif;
         }
 
-        body {
-            background-color: #060913;
-            color: #f1f5f9;
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
         }
 
-        /* Neon & Glass Effects */
+        body {
+            background-color: #030712;
+            color: #f1f5f9;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
         .glass-card {
-            background: rgba(13, 19, 35, 0.85);
+            background: rgba(15, 23, 42, 0.80);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-card-neon {
+            background: rgba(10, 15, 30, 0.88);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.18), inset 0 0 15px rgba(6, 182, 212, 0.08);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.8), 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+
+        .text-glow-rose {
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.8), 0 0 20px rgba(244, 63, 94, 0.4);
         }
 
         .animated-pulse-border {
@@ -46,7 +70,7 @@
             top: -2px; right: -2px; bottom: -2px; left: -2px;
             z-index: -1;
             border-radius: 1.5rem;
-            background: linear-gradient(90deg, #10b981, #06b6d4, #f59e0b, #10b981);
+            background: linear-gradient(90deg, #10b981, #06b6d4, #f59e0b, #f43f5e, #10b981);
             background-size: 300% 300%;
             animation: pulseGlow 4s ease infinite;
         }
@@ -80,16 +104,16 @@
             border-radius: 9999px;
         }
 
-        /* SweetAlert Custom UI */
         .swal2-popup {
-            background: #0d1323 !important;
-            border: 1px solid rgba(245, 158, 11, 0.4) !important;
-            border-radius: 1.75rem !important;
+            background: #090d16 !important;
+            border: 1px solid rgba(6, 182, 212, 0.4) !important;
+            border-radius: 2rem !important;
             color: #f1f5f9 !important;
             padding: 1.5rem !important;
+            box-shadow: 0 0 35px rgba(6, 182, 212, 0.2) !important;
         }
         .swal2-title {
-            color: #fbbf24 !important;
+            color: #38bdf8 !important;
             font-weight: 900 !important;
         }
         .swal2-input {
@@ -97,15 +121,23 @@
             border: 1px solid #1e293b !important;
             color: #38bdf8 !important;
             font-weight: 800 !important;
-            font-size: 1.35rem !important;
+            font-size: 1.5rem !important;
             border-radius: 1rem !important;
             text-align: center !important;
             margin: 0.5rem 0 !important;
             width: 100% !important;
         }
+
+        .bottom-nav-item.active {
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+        .bottom-nav-item.active i {
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+<body class="min-h-screen flex flex-col justify-between pb-20 md:pb-0 selection:bg-cyan-500 selection:text-slate-950">
 
     <!-- FIREBASE INITIALIZATION -->
     <script>
@@ -125,54 +157,57 @@
     </script>
 
     <!-- HEADER TOP BAR -->
-    <header class="sticky top-0 z-40 bg-slate-950/90 border-b border-slate-800/80 p-3 md:p-4 backdrop-blur-md">
+    <header class="sticky top-0 z-40 bg-slate-950/90 border-b border-cyan-500/20 p-3 md:p-4 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             
             <!-- LEFT: REFRESH BUTTON -->
-            <button onclick="location.reload()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-xl text-amber-400 font-bold text-xs md:text-sm flex items-center gap-2 transition active:scale-95 shrink-0">
-                <i class="fa-solid fa-rotate text-amber-400"></i>
+            <button onclick="location.reload()" class="px-3.5 py-2 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 rounded-xl text-cyan-400 font-bold text-xs md:text-sm flex items-center gap-2 transition active:scale-95 shrink-0">
+                <i class="fa-solid fa-rotate text-cyan-400"></i>
                 <span class="hidden sm:inline">รีเฟรช</span>
             </button>
 
             <!-- CENTER: BRAND LOGO -->
-            <div onclick="switchView('viewHome')" class="cursor-pointer flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-amber-500/20">
-                    <i class="fa-solid fa-gamepad"></i>
+            <div onclick="switchView('viewHome')" class="cursor-pointer flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-amber-500 to-rose-500 p-0.5 shadow-lg shadow-cyan-500/20">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-cyan-400 text-lg">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
                 </div>
-                <span class="font-black text-base md:text-xl text-white tracking-wider uppercase">FFRS <span class="text-amber-400">WIN</span></span>
+                <span class="font-black text-lg md:text-2xl text-white tracking-wider font-cyber">FFRS <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-amber-400">WIN</span></span>
             </div>
 
             <!-- RIGHT: USER BALANCE & HAMBURGER MENU -->
             <div class="flex items-center gap-2 shrink-0">
-                <div id="headerBalanceBox" class="hidden sm:flex flex-col items-end px-3 py-1 bg-slate-900 border border-slate-800 rounded-xl">
-                    <span class="text-[10px] text-slate-400 font-bold uppercase">เครดิตของคุณ</span>
+                <div id="headerBalanceBox" class="hidden sm:flex flex-col items-end px-3.5 py-1 bg-slate-900/90 border border-emerald-500/30 rounded-xl">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">เครดิตของคุณ</span>
                     <span id="txtUserBalanceHeader" class="text-xs font-mono font-black text-emerald-400">฿0.00</span>
                 </div>
 
-                <button onclick="toggleRightSidebar()" class="px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 rounded-xl font-black text-base hover:brightness-110 active:scale-95 transition shadow-lg shadow-amber-500/20">
+                <button onclick="toggleRightSidebar()" class="px-3.5 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 rounded-xl font-black text-base hover:brightness-110 active:scale-95 transition shadow-lg shadow-cyan-500/20">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- ANNOUNCEMENT BAR -->
-    <div class="bg-slate-900/90 border-b border-slate-800/60 py-1.5 px-4 text-xs text-amber-300 font-medium flex items-center gap-2 overflow-hidden">
-        <i class="fa-solid fa-bullhorn text-amber-400 shrink-0"></i>
-        <marquee id="txtAnnouncement" scrollamount="5">ยินดีต้อนรับสู่ระบบเดิมพัน  ปลอดภัย รวดเร็ว ถอนเงินได้ทันที 24 ชม.</marquee>
+    <!-- ANNOUNCEMENT BAR (แสดงเฉพาะที่แอดมินกรอกเท่านั้น) -->
+    <div id="announcementBarContainer" class="bg-slate-950/90 border-b border-slate-800/80 py-2 px-4 text-xs text-amber-300 font-medium flex items-center gap-2 overflow-hidden shadow-inner hidden">
+        <span class="px-2 py-0.5 bg-amber-500/20 border border-amber-500/40 text-amber-400 font-bold rounded-lg text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <i class="fa-solid fa-bullhorn text-amber-400 animate-bounce"></i> ประกาศ
+        </span>
+        <marquee id="txtAnnouncement" scrollamount="5" class="text-slate-200 font-bold"></marquee>
     </div>
 
     <!-- SIDEBAR MENU DRAWER -->
     <div id="sidebarBackdrop" onclick="toggleRightSidebar()" class="hidden fixed inset-0 bg-slate-950/80 z-50 backdrop-blur-sm"></div>
-    <aside id="sidebarRight" class="sidebar-right bg-slate-950 border-l border-slate-800 p-5 flex flex-col justify-between overflow-y-auto scrollbar-custom">
+    <aside id="sidebarRight" class="sidebar-right bg-slate-950/95 border-l border-slate-800 p-5 flex flex-col justify-between overflow-y-auto scrollbar-custom backdrop-blur-xl">
         <div class="space-y-5">
-            <!-- Sidebar Header & User Profile -->
             <div class="flex justify-between items-start border-b border-slate-800/80 pb-4">
                 <div class="space-y-1">
                     <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">บัญชีผู้ใช้</span>
                     <h3 id="sideUserName" class="font-black text-white text-base">กำลังโหลด...</h3>
                     <div class="flex items-center gap-2">
-                        <span id="sideUserId" class="text-xs text-amber-400 font-mono font-bold">ID: -----</span>
+                        <span id="sideUserId" class="text-xs text-cyan-400 font-mono font-bold">ID: -----</span>
                         <button onclick="copyUserId()" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] border border-slate-700 font-bold transition">
                             <i class="fa-regular fa-copy"></i> ก๊อปปี้
                         </button>
@@ -181,7 +216,7 @@
                 <button onclick="toggleRightSidebar()" class="p-2 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
 
-            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-1">
+            <div class="bg-gradient-to-r from-emerald-950/40 to-slate-900 p-4 rounded-2xl border border-emerald-500/30 space-y-1">
                 <span class="text-xs text-slate-400 block font-bold">ยอดเงินคงเหลือ</span>
                 <span id="sideUserBalance" class="text-2xl font-mono font-black text-emerald-400">฿0.00</span>
             </div>
@@ -189,13 +224,16 @@
             <!-- Nav Links -->
             <nav class="space-y-1.5 text-sm font-bold">
                 <button onclick="switchView('viewHome')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-slate-200 transition">
-                    <i class="fa-solid fa-house text-amber-400 text-base w-5"></i> หน้าหลัก
+                    <i class="fa-solid fa-house text-cyan-400 text-base w-5"></i> หน้าหลัก (แดชบอร์ด)
                 </button>
-                <button onclick="switchView('viewBetting')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-300 hover:bg-amber-500/30 transition">
+                <button onclick="switchView('viewBetting')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-slate-200 transition">
                     <i class="fa-solid fa-gamepad text-amber-400 text-base w-5"></i> หน้าเดิมพันการแข่งขัน
                 </button>
                 <button onclick="switchView('viewDepositWithdraw')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-slate-200 transition">
                     <i class="fa-solid fa-wallet text-emerald-400 text-base w-5"></i> ฝาก - ถอนเงิน
+                </button>
+                <button onclick="switchView('viewAnnouncements')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-slate-200 transition">
+                    <i class="fa-solid fa-bullhorn text-amber-400 text-base w-5"></i> ศูนย์ประกาศข่าวสาร
                 </button>
                 <button onclick="switchView('viewHistoryBetting')" class="w-full py-3 px-4 rounded-xl text-left flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-slate-200 transition">
                     <i class="fa-solid fa-clock-rotate-left text-sky-400 text-base w-5"></i> ประวัติการเดิมพัน
@@ -213,10 +251,10 @@
         </div>
 
         <div class="pt-4 border-t border-slate-900 space-y-2">
-            <a id="linkContactAdminSidebar" href="#" target="_blank" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition">
+            <a id="linkContactAdminSidebar" href="#" target="_blank" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-black rounded-xl text-sm flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-headset"></i> ติดต่อแอดมิน
             </a>
-            <button onclick="handleLogout()" class="w-full py-3 bg-slate-900 hover:bg-rose-950 text-rose-400 border border-slate-800 font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition">
+            <button onclick="handleLogout()" class="w-full py-3 bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-800/80 font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition cursor-pointer">
                 <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
             </button>
         </div>
@@ -227,17 +265,17 @@
 
         <!-- AUTH SCREEN (LOGIN / REGISTER) -->
         <div id="viewAuth" class="max-w-md mx-auto py-6">
-            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
+            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 border border-cyan-500/30 neon-glow-cyan">
                 <div class="text-center space-y-2">
-                    <div class="w-16 h-16 bg-gradient-to-tr from-amber-500 to-orange-600 rounded-3xl mx-auto flex items-center justify-center text-slate-950 text-3xl font-black shadow-lg shadow-amber-500/30">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-cyan-500 via-blue-600 to-amber-500 rounded-3xl mx-auto flex items-center justify-center text-slate-950 text-3xl font-black shadow-lg shadow-cyan-500/30">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
-                    <h2 class="text-2xl font-black text-white tracking-wide">เข้าสู่ระบบ / สมัครสมาชิก</h2>
-                    <p class="text-xs text-slate-400">เข้าใช้งานเพื่อร่วมสนุกเดิมพันการแข่งขัน</p>
+                    <h2 class="text-2xl font-black text-white tracking-wide font-cyber">FFRS <span class="text-cyan-400">WIN</span></h2>
+                    <p class="text-xs text-slate-400">สมัครสมาชิกเเละเข้าสู่ระบบ</p>
                 </div>
 
                 <div class="flex bg-slate-900 p-1 rounded-2xl border border-slate-800">
-                    <button onclick="toggleAuthTab('login')" id="tabBtnLogin" class="flex-1 py-2.5 font-bold text-sm rounded-xl bg-amber-500 text-slate-950 transition">เข้าสู่ระบบ</button>
+                    <button onclick="toggleAuthTab('login')" id="tabBtnLogin" class="flex-1 py-2.5 font-bold text-sm rounded-xl bg-cyan-500 text-slate-950 transition shadow">เข้าสู่ระบบ</button>
                     <button onclick="toggleAuthTab('register')" id="tabBtnRegister" class="flex-1 py-2.5 font-bold text-sm rounded-xl text-slate-400 transition">สมัครสมาชิก</button>
                 </div>
 
@@ -245,13 +283,13 @@
                 <form id="formLogin" onsubmit="handleLogin(event)" class="space-y-4">
                     <div>
                         <label class="text-xs text-slate-400 font-bold block mb-1">อีเมลผู้ใช้งาน</label>
-                        <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-amber-400">
+                        <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-cyan-400">
                     </div>
                     <div>
                         <label class="text-xs text-slate-400 font-bold block mb-1">รหัสผ่าน</label>
-                        <input type="password" id="loginPassword" placeholder="••••••••" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-amber-400">
+                        <input type="password" id="loginPassword" placeholder="••••••••" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-cyan-400">
                     </div>
-                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider hover:brightness-110 shadow-lg shadow-amber-500/20 transition">เข้าสู่ระบบ</button>
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider hover:brightness-110 shadow-lg shadow-cyan-500/20 transition">เข้าสู่ระบบ</button>
                 </form>
 
                 <!-- Register Form -->
@@ -272,6 +310,7 @@
                                 <option value="TTB">ทหารไทยธนชาต (TTB)</option>
                                 <option value="ออมสิน">ออมสิน</option>
                                 <option value="TrueMoney">TrueMoney Wallet</option>
+                                <option value="พร้อมเพย์">พร้อมเพย์ (PromptPay)</option>
                             </select>
                         </div>
                         <div>
@@ -292,130 +331,188 @@
             </div>
         </div>
 
-        <!-- VIEW 1: หน้าหลัก (HOME PAGE) -->
+        <!-- VIEW 1: หน้าหลัก (HOME PAGE: DASHBOARD & ANNOUNCEMENTS ONLY) -->
         <div id="viewHome" class="user-view hidden space-y-6">
-            <!-- Hero Card -->
-            <div class="glass-card p-6 md:p-8 rounded-3xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-indigo-950/40 border-amber-500/30 space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                    <div class="space-y-2 max-w-2xl">
-                        <span class="px-3.5 py-1 bg-amber-500/20 text-amber-400 font-bold text-xs rounded-full border border-amber-500/40 uppercase tracking-widest inline-block">FF LIVE</span>
-                        <h1 class="text-3xl md:text-4xl font-black text-white leading-tight">เว็บ เดิมพันฟีฟาย ออนไลน์</h1>
-                        <p class="text-slate-300 text-sm">ระบบเดิมพันมาตรฐาน ตรวจสอบเลขห้อง/รหัสเข้าชมสด อัตราจ่ายสูง ฝากถอนรวดเร็ว</p>
-                    </div>
 
-                    <!-- Main Buttons Grid -->
-                    <div class="w-full md:w-auto flex flex-col sm:flex-row gap-3 shrink-0">
-                        <button onclick="switchView('viewBetting')" class="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black rounded-2xl text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-gamepad text-lg"></i> ไปที่หน้าเดิมพัน
+            <!-- HEADER PROFILE BRIEF BAR -->
+            <div class="glass-card p-5 rounded-3xl flex flex-col sm:flex-row justify-between items-center gap-4 border border-cyan-500/30">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-amber-500 p-0.5 shrink-0">
+                        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-cyan-400 text-xl font-bold">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-md font-bold uppercase tracking-wider border border-cyan-500/30">ยินดีต้อนรับ</span>
+                        </div>
+                        <h4 id="homeUserName" class="font-black text-white text-base md:text-lg">กำลังโหลด...</h4>
+                        <span id="homeUserId" class="text-xs text-cyan-400 font-mono font-bold">ID: -----</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="copyUserId()" class="w-full sm:w-auto px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy text-amber-400"></i> คัดลอก ID
+                    </button>
+                    <button onclick="switchView('viewBetting')" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-xs rounded-xl shadow-lg shadow-cyan-500/20 hover:brightness-110 transition flex items-center justify-center gap-2 font-cyber">
+                        <i class="fa-solid fa-gamepad"></i> เดิมพันเลย
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECTION 1: DASHBOARD STATS (แดชบอร์ดสรุปสถิติ) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-cyan-400 text-lg"></i>
+                    <h2 class="text-xl font-black text-white font-cyber tracking-wide">DASHBOARD</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-3 border-emerald-500/30">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">ยอดเงินคงเหลือ</span>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div>
+                            <h3 id="homeUserBalance" class="text-2xl md:text-3xl font-black text-emerald-400 font-mono">฿0.00</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">อัปเดตระบบเรียลไทม์</p>
+                        </div>
+                        <button onclick="switchView('viewDepositWithdraw')" class="w-full py-2 bg-emerald-500/20 text-emerald-300 font-bold text-xs rounded-xl border border-emerald-500/40 hover:bg-emerald-500/30 transition text-center">
+                            ฝาก-ถอนเงิน
                         </button>
-                        <a id="linkContactAdminHome" href="#" target="_blank" class="w-full sm:w-auto px-6 py-3.5 bg-slate-900 border border-slate-700 text-sky-400 font-bold rounded-2xl text-sm hover:bg-slate-800 active:scale-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-headset text-lg"></i> ติดต่อแอดมิน
-                        </a>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-3 border-amber-500/30">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">ยอดเดิมพันรวม</span>
+                            <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm"><i class="fa-solid fa-coins"></i></div>
+                        </div>
+                        <div>
+                            <h3 id="dashTotalBets" class="text-2xl md:text-3xl font-black text-amber-400 font-mono">฿0.00</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">สะสมทั้งหมด</p>
+                        </div>
+                        <span class="text-[10px] text-slate-500 block">คำนวณจากบิลเดิมพันทั้งหมด</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-3 border-cyan-500/30">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">ยอดชนะรางวัล</span>
+                            <div class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm"><i class="fa-solid fa-trophy"></i></div>
+                        </div>
+                        <div>
+                            <h3 id="dashTotalWins" class="text-2xl md:text-3xl font-black text-cyan-400 font-mono">฿0.00</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">เงินรางวัลรวมที่ได้รับ</p>
+                        </div>
+                        <span class="text-[10px] text-slate-500 block">เฉพาะบิลที่ชนะรางวัล</span>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-3 border-rose-500/30">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">อัตราการชนะ</span>
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-line"></i></div>
+                        </div>
+                        <div>
+                            <h3 id="dashWinRate" class="text-2xl md:text-3xl font-black text-rose-400 font-mono">0.0%</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">Win Rate สถิติรวม</p>
+                        </div>
+                        <button onclick="switchView('viewHistoryBetting')" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 transition text-center">
+                            ดูประวัติบิล
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Dashboard Stats Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- User Balance Quick Box -->
-                <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs text-slate-400 font-bold uppercase">เครดิตของคุณ</span>
-                        <i class="fa-solid fa-wallet text-emerald-400 text-xl"></i>
+            <!-- SECTION 2: ANNOUNCEMENTS (ประกาศข่าวสารในหน้าหลัก) -->
+            <div class="space-y-3 pt-2">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-amber-400 text-lg"></i>
+                        <h2 class="text-xl font-black text-white font-cyber tracking-wide">ประกาศ</h2>
                     </div>
-                    <div>
-                        <h3 id="homeUserBalance" class="text-3xl font-black text-emerald-400 font-mono">฿0.00</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">อัปเดต Realtime</p>
-                    </div>
-                    <div class="flex gap-2 pt-2">
-                        <button onclick="switchView('viewDepositWithdraw')" class="flex-1 py-2.5 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-xl border border-emerald-500/40 hover:bg-emerald-500/30 transition text-center">ฝากเงิน</button>
-                        <button onclick="switchView('viewDepositWithdraw')" class="flex-1 py-2.5 bg-sky-500/20 text-sky-400 font-bold text-xs rounded-xl border border-sky-500/40 hover:bg-sky-500/30 transition text-center">ถอนเงิน</button>
-                    </div>
-                </div>
-
-                <!-- User ID Quick Card -->
-                <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs text-slate-400 font-bold uppercase">ข้อมูลสมาชิก</span>
-                        <i class="fa-solid fa-id-card text-amber-400 text-xl"></i>
-                    </div>
-                    <div>
-                        <span id="homeUserId" class="text-2xl font-black text-amber-400 font-mono">ID: -----</span>
-                        <p id="homeUserName" class="text-xs text-slate-300 font-bold mt-1">กำลังโหลด...</p>
-                    </div>
-                    <button onclick="copyUserId()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-copy text-amber-400"></i> คัดลอก ID ของฉัน
+                    <button onclick="switchView('viewAnnouncements')" class="text-xs text-amber-400 hover:text-amber-300 font-bold transition">
+                        ดูทั้งหมด <i class="fa-solid fa-chevron-right text-[10px]"></i>
                     </button>
                 </div>
-
-                <!-- Shortcut to Match History -->
-                <div class="glass-card p-5 rounded-3xl flex flex-col justify-between space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs text-slate-400 font-bold uppercase">รายการของฉัน</span>
-                        <i class="fa-solid fa-clock-rotate-left text-sky-400 text-xl"></i>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">ตรวจสอบผลการแทง อัตราคูณ และประวัติย้อนหลังทั้งหมด</p>
-                    <button onclick="switchView('viewHistoryBetting')" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-sky-400 border border-slate-700 font-bold text-xs rounded-xl transition text-center">
-                        ดูประวัติการเดิมพันทั้งหมด
-                    </button>
+                
+                <div id="homeAnnouncementsList" class="space-y-3">
+                    <!-- Announcements loaded dynamically -->
                 </div>
             </div>
+
         </div>
 
-        <!-- VIEW 2: หน้าเดิมพัน (BETTING PAGE - BEAUTIFIED & ACCUMULATED BETS) -->
+        <!-- VIEW 2: หน้าเดิมพัน (REDESIGNED VIBRANT MATCH CARDS & SINGLE-SIDE BET LOCK) -->
         <div id="viewBetting" class="user-view hidden space-y-6">
-            <!-- Header bar for betting page -->
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900/90 p-5 rounded-3xl border border-slate-800/80 shadow-lg">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-950/90 p-5 rounded-3xl border border-slate-800/80 shadow-xl backdrop-blur-md">
                 <div>
-                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-amber-400"></i> รายการเดิมพันการแข่งขัน
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2 font-cyber">
+                        <i class="fa-solid fa-trophy text-amber-400"></i> การวางเดิมพัน
                     </h2>
-                    <p class="text-xs text-slate-400 mt-1">แยกฝั่งน้ำเงิน-แดงชัดเจน ยอดเงินสะสมต่อจากที่แอดมินตั้ง และหลอดสัดส่วน </p>
+                    <p class="text-xs text-slate-400 mt-1">สามารถเข้าเลขห้องเพื่อเข้าชมการเเข่งขัน (เลือกแทงได้เพียง 1 ฝั่งต่อห้อง)</p>
                 </div>
-                <button onclick="switchView('viewHome')" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 font-bold text-xs rounded-2xl flex items-center gap-2 transition active:scale-95 shadow">
-                    <i class="fa-solid fa-arrow-left"></i> กลับหน้าหลัก
-                </button>
+
+                <div class="flex bg-slate-900 p-1 rounded-2xl border border-slate-800 text-xs font-bold w-full sm:w-auto">
+                    <button onclick="setMatchFilter('ALL')" id="btnFilterAll" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition">ทั้งหมด</button>
+                    <button onclick="setMatchFilter('OPEN')" id="btnFilterOpen" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition">กำลังเปิดรับ</button>
+                    <button onclick="setMatchFilter('CLOSED')" id="btnFilterClosed" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition">ปิดรับเดิมพัน</button>
+                </div>
             </div>
 
             <!-- Matches List Container -->
             <div id="userMatchesList" class="grid grid-cols-1 gap-6"></div>
         </div>
 
-        <!-- VIEW 3: ฝาก - ถอนเงิน (DEPOSIT & WITHDRAW PAGE) -->
+        <!-- VIEW 3: ฝาก - ถอนเงิน -->
         <div id="viewDepositWithdraw" class="user-view hidden space-y-6 max-w-2xl mx-auto">
-            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
-                <!-- Tab Switching -->
-                <div class="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
-                    <button onclick="toggleDepWdTab('dep')" id="tabBtnDep" class="flex-1 py-3 font-bold text-sm rounded-xl bg-emerald-500 text-slate-950 transition">ฝากเงินเข้าระบบ</button>
-                    <button onclick="toggleDepWdTab('wd')" id="tabBtnWd" class="flex-1 py-3 font-bold text-sm rounded-xl text-slate-400 transition">ถอนเงินออก</button>
+            <div class="glass-card p-5 md:p-8 rounded-3xl space-y-6 border border-emerald-500/30">
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
+                        <h2 class="text-xl font-black text-white flex items-center gap-2 font-cyber">
+                            <i class="fa-solid fa-wallet text-emerald-400"></i> กระเป๋าเงิน
+                        </h2>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full border border-emerald-500/30 font-bold uppercase">ฝาก-ถอน </span>
+                    </div>
+
+                    <div id="boxWalletNotice" class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl flex items-start gap-3 text-xs text-amber-200">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base shrink-0 mt-0.5"></i>
+                        <p id="txtWalletNoticeText">คำเตือน: กรุณาโอนด้วย บัญชีธนาคารที่สมัครสมาชิกเท่านั้น โอนเสร็จระบบทำรายการ2-5นาที หากเกินกว่านี้กรุณาติดต่อเเอดมิน</p>
+                    </div>
+                </div>
+
+                <div class="flex bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                    <button onclick="toggleDepWdTab('dep')" id="tabBtnDep" class="flex-1 py-3 font-black text-sm rounded-xl bg-emerald-500 text-slate-950 transition">ฝากเงิน</button>
+                    <button onclick="toggleDepWdTab('wd')" id="tabBtnWd" class="flex-1 py-3 font-black text-sm rounded-xl text-slate-400 transition">ถอนเงิน</button>
                 </div>
 
                 <!-- DEPOSIT SECTION -->
                 <div id="boxDeposit" class="space-y-6">
-                    <!-- Bank Card -->
-                    <div class="animated-pulse-border bg-slate-950 p-6 rounded-3xl space-y-4">
+                    <div class="animated-pulse-border bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 p-5 md:p-6 rounded-3xl space-y-5 border border-emerald-500/30">
                         <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                             <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> บัญชีรับโอนเงินอัตโนมัติ
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span> บัญชีรับเงิน
                             </span>
-                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">พร้อมใช้งาน</span>
+                            <span id="txtMinMaxDepositInfo" class="text-[11px] text-amber-400 font-mono font-bold bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30">ขั้นต่ำ ฿10</span>
                         </div>
-                        <div class="space-y-2">
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-400">ธนาคาร:</span>
-                                <span id="depAdminBankName" class="font-bold text-white text-base">--</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs text-slate-400">ชื่อบัญชี:</span>
-                                <span id="depAdminBankOwner" class="font-bold text-slate-200 text-sm">--</span>
-                            </div>
-                            <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 flex justify-between items-center">
-                                <div>
-                                    <span class="text-[10px] text-slate-500 block font-bold">เลขที่บัญชี</span>
-                                    <span id="depAdminBankAccount" class="font-mono font-black text-emerald-400 text-xl tracking-widest">--</span>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-gradient-to-r from-emerald-950/60 to-slate-900 p-3.5 rounded-2xl border border-emerald-500/30">
+                                    <span class="text-[11px] text-emerald-400 font-bold block mb-1">ธนาคารรับโอน</span>
+                                    <span id="depAdminBankName" class="font-black text-white text-base md:text-lg tracking-wide break-words">--</span>
                                 </div>
-                                <button onclick="copyAdminBank()" class="px-3 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 rounded-xl text-xs font-bold border border-emerald-500/40 transition">
-                                    <i class="fa-regular fa-copy"></i> คัดลอก
+                                <div class="bg-gradient-to-r from-cyan-950/60 to-slate-900 p-3.5 rounded-2xl border border-cyan-500/30">
+                                    <span class="text-[11px] text-cyan-400 font-bold block mb-1">ชื่อบัญชี</span>
+                                    <span id="depAdminBankOwner" class="font-black text-white text-base md:text-lg tracking-wide break-words">--</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 p-4 rounded-2xl border-2 border-emerald-500/40 shadow-inner flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                                <div class="w-full sm:w-auto overflow-hidden">
+                                    <span class="text-[10px] text-emerald-400 font-bold block uppercase tracking-wider">เลขที่บัญชี </span>
+                                    <span id="depAdminBankAccount" class="font-mono font-black text-emerald-300 text-xl md:text-2xl tracking-wider break-all block">--</span>
+                                </div>
+                                <button onclick="copyAdminBank()" class="w-full sm:w-auto shrink-0 px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 rounded-xl text-xs font-black transition active:scale-95 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                                    <i class="fa-regular fa-copy text-sm"></i> คัดลอกเลขบัญชี
                                 </button>
                             </div>
                         </div>
@@ -423,54 +520,74 @@
 
                     <form onsubmit="handleDepositSubmit(event)" class="space-y-4">
                         <div>
-                            <label class="text-xs text-slate-300 font-bold block mb-1">ระบุจำนวนเงินที่โอนสำเร็จ (บาท)</label>
-                            <input type="number" id="depAmount" min="10" placeholder="เช่น 100" required class="w-full px-5 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-xl font-mono font-black text-emerald-400 text-center focus:outline-none focus:border-emerald-400">
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs text-slate-300 font-bold block">ระบุจำนวนเงินที่โอนสำเร็จ</label>
+                                <span class="text-[11px] text-emerald-400 font-bold">ฝากขั้นต่ำ 10 บาท</span>
+                            </div>
+                            <input type="number" id="depAmount" min="10" placeholder="ขั้นต่ำ 10 บาท" required class="w-full px-5 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-2xl font-mono font-black text-emerald-400 text-center focus:outline-none focus:border-emerald-400">
                         </div>
-                        <button type="submit" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition">
-                            ⚡ แจ้งโอนเงินฝาก
+
+                        <div class="grid grid-cols-5 gap-1.5 md:gap-2">
+                            <button type="button" onclick="setDepAmount(10)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-xl border border-emerald-500/30">+10</button>
+                            <button type="button" onclick="setDepAmount(50)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-xl border border-emerald-500/30">+50</button>
+                            <button type="button" onclick="setDepAmount(100)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-xl border border-emerald-500/30">+100</button>
+                            <button type="button" onclick="setDepAmount(500)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-xl border border-emerald-500/30">+500</button>
+                            <button type="button" onclick="setDepAmount(1000)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-xs font-bold rounded-xl border border-emerald-500/30">+1,000</button>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition">
+                            ⚡ โอนเงินก่อนกดยืนยัน
                         </button>
                     </form>
                 </div>
 
                 <!-- WITHDRAW SECTION -->
                 <div id="boxWithdraw" class="space-y-6 hidden">
-                    <div class="bg-slate-950 p-5 rounded-3xl border border-slate-800 space-y-3">
-                        <span class="text-xs text-slate-400 font-bold block border-b border-slate-800 pb-2">ข้อมูลบัญชีรับเงินของคุณ (โอนเข้าบัญชีนี้เท่านั้น)</span>
+                    <div class="bg-gradient-to-b from-sky-950/40 via-slate-950 to-slate-950 p-5 rounded-3xl border border-sky-500/30 space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <span class="text-xs text-sky-400 font-bold block">ข้อมูลบัญชีรับเงินของคุณ</span>
+                            <span id="txtMinMaxWithdrawInfo" class="text-[11px] text-amber-400 font-mono font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">ขั้นต่ำ ฿10</span>
+                        </div>
+
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div>
-                                <span class="text-slate-500 block">ชื่อสมาชิก:</span>
+                                <span class="text-slate-500 block font-bold">ชื่อสมาชิก:</span>
                                 <span id="wdUserName" class="font-bold text-slate-200">--</span>
                             </div>
                             <div>
-                                <span class="text-slate-500 block">ธนาคาร:</span>
-                                <span id="wdUserBankName" class="font-bold text-amber-400">--</span>
+                                <span class="text-slate-500 block font-bold">ธนาคาร:</span>
+                                <span id="wdUserBankName" class="font-bold text-amber-300">--</span>
                             </div>
                             <div class="col-span-2">
-                                <span class="text-slate-500 block">เลขที่บัญชี:</span>
-                                <span id="wdUserBankAccount" class="font-mono font-black text-emerald-400 text-base">--</span>
+                                <span class="text-slate-500 block font-bold">เลขที่บัญชี:</span>
+                                <span id="wdUserBankAccount" class="font-mono font-black text-emerald-400 text-lg tracking-wider break-all">--</span>
                             </div>
                         </div>
+
                         <div class="pt-2 border-t border-slate-900 flex justify-between items-center">
-                            <span class="text-xs text-slate-400">ถอนเงินได้สูงสุด:</span>
-                            <span id="wdMaxAvailable" class="font-mono font-bold text-emerald-400">฿0.00</span>
+                            <span class="text-xs text-slate-400 font-bold">ถอนเงินได้สูงสุด:</span>
+                            <span id="wdMaxAvailable" class="font-mono font-black text-emerald-400 text-lg">฿0.00</span>
                         </div>
                     </div>
 
                     <form onsubmit="handleWithdrawSubmit(event)" class="space-y-4">
                         <div>
-                            <label class="text-xs text-slate-300 font-bold block mb-1">จำนวนเงินที่ต้องการถอน (บาท)</label>
-                            <input type="number" id="wdAmount" min="100" placeholder="ขั้นต่ำ 100" required class="w-full px-5 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-xl font-mono font-black text-sky-400 text-center focus:outline-none focus:border-sky-400">
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs text-slate-300 font-bold block">จำนวนเงินที่ต้องการถอน (บาท)</label>
+                                <span class="text-[11px] text-sky-400 font-bold">ถอนขั้นต่ำ 10 บาท</span>
+                            </div>
+                            <input type="number" id="wdAmount" min="10" placeholder="ขั้นต่ำ 10 บาท" required class="w-full px-5 py-4 bg-slate-950 border border-slate-800 rounded-2xl text-2xl font-mono font-black text-sky-400 text-center focus:outline-none focus:border-sky-400">
                         </div>
 
-                        <!-- Quick Choice Amount Buttons -->
-                        <div class="grid grid-cols-4 gap-2">
-                            <button type="button" onclick="setWdAmount(100)" class="py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-mono text-xs font-bold rounded-xl border border-slate-800">100</button>
-                            <button type="button" onclick="setWdAmount(500)" class="py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-mono text-xs font-bold rounded-xl border border-slate-800">500</button>
-                            <button type="button" onclick="setWdAmount(1000)" class="py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 font-mono text-xs font-bold rounded-xl border border-slate-800">1,000</button>
-                            <button type="button" onclick="setWdAmount('ALL')" class="py-2 bg-amber-500/20 text-amber-400 font-mono text-xs font-bold rounded-xl border border-amber-500/30">ถอนหมด</button>
+                        <div class="grid grid-cols-5 gap-1.5 md:gap-2">
+                            <button type="button" onclick="setWdAmount(10)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-sky-400 font-mono text-xs font-bold rounded-xl border border-sky-500/30">10</button>
+                            <button type="button" onclick="setWdAmount(50)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-sky-400 font-mono text-xs font-bold rounded-xl border border-sky-500/30">50</button>
+                            <button type="button" onclick="setWdAmount(100)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-sky-400 font-mono text-xs font-bold rounded-xl border border-sky-500/30">100</button>
+                            <button type="button" onclick="setWdAmount(500)" class="py-2.5 bg-slate-900 hover:bg-slate-800 text-sky-400 font-mono text-xs font-bold rounded-xl border border-sky-500/30">500</button>
+                            <button type="button" onclick="setWdAmount('ALL')" class="py-2.5 bg-amber-500/20 text-amber-400 font-mono text-xs font-bold rounded-xl border border-amber-500/30">ถอนหมด</button>
                         </div>
 
-                        <button type="submit" class="w-full py-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-sky-500/20 transition">
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-slate-950 font-black rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-sky-500/20 transition">
                             💸 ยืนยันการแจ้งถอนเงิน
                         </button>
                     </form>
@@ -478,16 +595,31 @@
             </div>
         </div>
 
-        <!-- VIEW 4: ประวัติการเดิมพัน (BETTING HISTORY PAGE) -->
+        <!-- VIEW 4: ศูนย์ประกาศข่าวสาร -->
+        <div id="viewAnnouncements" class="user-view hidden space-y-6 max-w-3xl mx-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2 font-cyber">
+                        <i class="fa-solid fa-bullhorn text-amber-400 animate-bounce"></i> ศูนย์ประกาศข่าวสาร
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">ติดตามข้อมูลข่าวสารและอัปเดตสำคัญจากทีมงานแอดมิน</p>
+                </div>
+                <span class="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold rounded-full">FFRS</span>
+            </div>
+
+            <div id="announcementsListContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- VIEW 5: ประวัติการเดิมพัน -->
         <div id="viewHistoryBetting" class="user-view hidden space-y-6">
             <div class="flex justify-between items-center">
                 <div>
-                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2 font-cyber">
                         <i class="fa-solid fa-clock-rotate-left text-sky-400"></i> ประวัติการเดิมพัน
                     </h2>
                     <p class="text-xs text-slate-400 mt-1">แสดงรายการเดิมพันทั้งหมดของคุณ</p>
                 </div>
-                <button onclick="switchView('viewBetting')" class="px-4 py-2 bg-amber-500/20 text-amber-400 font-bold text-xs rounded-xl border border-amber-500/30 hover:bg-amber-500/30 transition">
+                <button onclick="switchView('viewBetting')" class="px-4 py-2 bg-cyan-500/20 text-cyan-400 font-bold text-xs rounded-xl border border-cyan-500/30 hover:bg-cyan-500/30 transition">
                     + แทงเพิ่ม
                 </button>
             </div>
@@ -495,22 +627,23 @@
             <div id="betHistoryContainer" class="space-y-3"></div>
         </div>
 
-        <!-- VIEW 5: ประวัติการฝากถอน (TRANSACTION HISTORY PAGE) -->
+        <!-- VIEW 6: ประวัติการฝากถอน -->
         <div id="viewHistoryTransactions" class="user-view hidden space-y-6">
             <div>
-                <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                <h2 class="text-2xl font-black text-white flex items-center gap-2 font-cyber">
                     <i class="fa-solid fa-receipt text-amber-400"></i> ประวัติการฝาก - ถอนเงิน
                 </h2>
-                <p class="text-xs text-slate-400 mt-1">รายการสเตตัสการอนุมัติยอดเงินฝากถอน</p>
+                <p class="text-xs text-slate-400 mt-1">ตรวจสอบสถานะและรายละเอียดบัญชีผู้รับเงินอย่างละเอียด</p>
             </div>
 
-            <div class="glass-card p-4 md:p-6 rounded-3xl overflow-hidden">
+            <div class="glass-card p-4 md:p-6 rounded-3xl overflow-hidden border border-slate-800">
                 <div class="overflow-x-auto scrollbar-custom">
                     <table class="w-full text-sm text-left whitespace-nowrap">
                         <thead class="text-xs text-slate-400 uppercase bg-slate-900/90 border-b border-slate-800">
                             <tr>
                                 <th class="p-4 rounded-l-2xl">วัน/เวลา</th>
                                 <th class="p-4">ประเภท</th>
+                                <th class="p-4">รายละเอียดบัญชี</th>
                                 <th class="p-4">จำนวนเงิน</th>
                                 <th class="p-4 rounded-r-2xl text-center">สถานะรายการ</th>
                             </tr>
@@ -521,40 +654,40 @@
             </div>
         </div>
 
-        <!-- VIEW 6: ข้อมูลโปรไฟล์ (PROFILE PAGE) -->
+        <!-- VIEW 7: ข้อมูลโปรไฟล์ -->
         <div id="viewProfile" class="user-view hidden space-y-6 max-w-xl mx-auto">
-            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
+            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 border border-slate-800">
                 <div class="flex items-center gap-4 border-b border-slate-800 pb-5">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl font-black border border-indigo-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-2xl font-black border border-cyan-500/30">
                         <i class="fa-solid fa-id-card"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-black text-white">ข้อมูลส่วนตัวสมาชิก</h2>
-                        <p class="text-xs text-slate-400">รายละเอียดบัญชีและข้อมูลรับเงิน</p>
+                        <h2 class="text-xl font-black text-white font-cyber">ข้อมูลผู้ใช้งาน</h2>
+                        <p class="text-xs text-slate-400">รายละเอียดบัญชีและข้อมูลสถิติการเล่น</p>
                     </div>
                 </div>
 
                 <div class="space-y-3 text-sm">
-                    <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
                         <span class="text-slate-400 font-bold">ID สมาชิก:</span>
                         <div class="flex items-center gap-2">
-                            <span id="profUserId" class="font-mono font-bold text-amber-400 text-base">-----</span>
+                            <span id="profUserId" class="font-mono font-bold text-cyan-400 text-base">-----</span>
                             <button onclick="copyUserId()" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-bold border border-slate-700 transition">คัดลอก</button>
                         </div>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
                         <span class="text-slate-400 font-bold">ชื่อ - นามสกุล:</span>
                         <span id="profFullName" class="font-bold text-white">-----</span>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
                         <span class="text-slate-400 font-bold">อีเมลใช้งาน:</span>
                         <span id="profEmail" class="font-mono text-slate-300">-----</span>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
                         <span class="text-slate-400 font-bold">ธนาคารรับเงิน:</span>
                         <span id="profBankName" class="font-bold text-amber-300">-----</span>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-900 p-4 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
                         <span class="text-slate-400 font-bold">เลขที่บัญชี:</span>
                         <span id="profBankAccount" class="font-mono font-bold text-emerald-400 text-base">-----</span>
                     </div>
@@ -562,27 +695,27 @@
             </div>
         </div>
 
-        <!-- VIEW 7: เปลี่ยนรหัสผ่าน (CHANGE PASSWORD PAGE) -->
+        <!-- VIEW 8: เปลี่ยนรหัสผ่าน -->
         <div id="viewChangePassword" class="user-view hidden space-y-6 max-w-xl mx-auto">
-            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6">
+            <div class="glass-card p-6 md:p-8 rounded-3xl space-y-6 border border-slate-800">
                 <div class="flex items-center gap-4 border-b border-slate-800 pb-5">
                     <div class="w-14 h-14 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl font-black border border-rose-500/30">
                         <i class="fa-solid fa-key"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-black text-white">เปลี่ยนรหัสผ่าน</h2>
-                        <p class="text-xs text-slate-400">เพื่อความปลอดภัยของบัญชีใช้งานของคุณ</p>
+                        <h2 class="text-xl font-black text-white font-cyber">SECURITY SETTINGS</h2>
+                        <p class="text-xs text-slate-400">เปลี่ยนรหัสผ่านเพื่อความปลอดภัย</p>
                     </div>
                 </div>
 
                 <form onsubmit="handleChangePassword(event)" class="space-y-4">
                     <div>
                         <label class="text-xs text-slate-400 font-bold block mb-1">รหัสผ่านใหม่</label>
-                        <input type="password" id="passNew" placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-amber-400">
+                        <input type="password" id="passNew" placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-cyan-400">
                     </div>
                     <div>
                         <label class="text-xs text-slate-400 font-bold block mb-1">ยืนยันรหัสผ่านใหม่</label>
-                        <input type="password" id="passConfirm" placeholder="ระบุรหัสผ่านใหม่อีกครั้ง" minlength="6" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-amber-400">
+                        <input type="password" id="passConfirm" placeholder="ระบุรหัสผ่านใหม่อีกครั้ง" minlength="6" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-sm focus:outline-none focus:border-cyan-400">
                     </div>
                     <button type="submit" class="w-full py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-black rounded-2xl text-sm uppercase tracking-wider transition">บันทึกรหัสผ่านใหม่</button>
                 </form>
@@ -591,19 +724,45 @@
 
     </main>
 
+    <!-- MOBILE-FIRST BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 border-t border-slate-800/80 backdrop-blur-xl md:hidden px-2 py-2 flex justify-around items-center text-[10px] font-bold">
+        <button onclick="switchView('viewHome')" id="navBtnHome" class="bottom-nav-item active flex flex-col items-center gap-1 text-slate-400 transition">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span>หน้าหลัก</span>
+        </button>
+        <button onclick="switchView('viewBetting')" id="navBtnBetting" class="bottom-nav-item flex flex-col items-center gap-1 text-slate-400 transition">
+            <i class="fa-solid fa-gamepad text-lg"></i>
+            <span>เดิมพัน</span>
+        </button>
+        <button onclick="switchView('viewDepositWithdraw')" id="navBtnWallet" class="bottom-nav-item flex flex-col items-center gap-1 text-slate-400 transition">
+            <i class="fa-solid fa-wallet text-lg"></i>
+            <span>ฝาก-ถอน</span>
+        </button>
+        <button onclick="switchView('viewAnnouncements')" id="navBtnAnnounce" class="bottom-nav-item flex flex-col items-center gap-1 text-slate-400 transition">
+            <i class="fa-solid fa-bullhorn text-lg"></i>
+            <span>ประกาศ</span>
+        </button>
+        <button onclick="switchView('viewProfile')" id="navBtnProfile" class="bottom-nav-item flex flex-col items-center gap-1 text-slate-400 transition">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span>โปรไฟล์</span>
+        </button>
+    </nav>
+
     <!-- FOOTER -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-6 px-4 text-center text-xs text-slate-500">
-        <p>© 2026 ESPORT WINNER SYSTEM. ALL RIGHTS RESERVED.</p>
+    <footer class="hidden md:block bg-slate-950 border-t border-slate-900 py-6 px-4 text-center text-xs text-slate-500">
+        <p>© 2026 FFRS WINNER SYSTEM. ALL RIGHTS RESERVED.</p>
     </footer>
 
-    <!-- JS APPLICATION LOGIC -->
+    <!-- APPLICATION LOGIC JS -->
     <script>
         let currentUser = null;
         let userData = null;
         let matchesData = {};
+        let userBetsData = {};
+        let announcementsData = {};
         let systemSettings = {};
+        let activeMatchFilter = 'ALL';
 
-        // --- NAVIGATION & SIDEBAR LOGIC ---
         function toggleRightSidebar() {
             const sidebar = document.getElementById('sidebarRight');
             const backdrop = document.getElementById('sidebarBackdrop');
@@ -616,6 +775,13 @@
             const target = document.getElementById(viewId);
             if (target) target.classList.remove('hidden');
 
+            document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+            if (viewId === 'viewHome') document.getElementById('navBtnHome')?.classList.add('active');
+            if (viewId === 'viewBetting') document.getElementById('navBtnBetting')?.classList.add('active');
+            if (viewId === 'viewDepositWithdraw') document.getElementById('navBtnWallet')?.classList.add('active');
+            if (viewId === 'viewAnnouncements') document.getElementById('navBtnAnnounce')?.classList.add('active');
+            if (viewId === 'viewProfile') document.getElementById('navBtnProfile')?.classList.add('active');
+
             const sidebar = document.getElementById('sidebarRight');
             if (sidebar.classList.contains('open')) toggleRightSidebar();
 
@@ -626,12 +792,12 @@
             if (tab === 'login') {
                 document.getElementById('formLogin').classList.remove('hidden');
                 document.getElementById('formRegister').classList.add('hidden');
-                document.getElementById('tabBtnLogin').className = "flex-1 py-2.5 font-bold text-sm rounded-xl bg-amber-500 text-slate-950 transition";
+                document.getElementById('tabBtnLogin').className = "flex-1 py-2.5 font-bold text-sm rounded-xl bg-cyan-500 text-slate-950 transition shadow";
                 document.getElementById('tabBtnRegister').className = "flex-1 py-2.5 font-bold text-sm rounded-xl text-slate-400 transition";
             } else {
                 document.getElementById('formLogin').classList.add('hidden');
                 document.getElementById('formRegister').classList.remove('hidden');
-                document.getElementById('tabBtnRegister').className = "flex-1 py-2.5 font-bold text-sm rounded-xl bg-amber-500 text-slate-950 transition";
+                document.getElementById('tabBtnRegister').className = "flex-1 py-2.5 font-bold text-sm rounded-xl bg-cyan-500 text-slate-950 transition shadow";
                 document.getElementById('tabBtnLogin').className = "flex-1 py-2.5 font-bold text-sm rounded-xl text-slate-400 transition";
             }
         }
@@ -640,17 +806,16 @@
             if (tab === 'dep') {
                 document.getElementById('boxDeposit').classList.remove('hidden');
                 document.getElementById('boxWithdraw').classList.add('hidden');
-                document.getElementById('tabBtnDep').className = "flex-1 py-3 font-bold text-sm rounded-xl bg-emerald-500 text-slate-950 transition";
-                document.getElementById('tabBtnWd').className = "flex-1 py-3 font-bold text-sm rounded-xl text-slate-400 transition";
+                document.getElementById('tabBtnDep').className = "flex-1 py-3 font-black text-sm rounded-xl bg-emerald-500 text-slate-950 transition";
+                document.getElementById('tabBtnWd').className = "flex-1 py-3 font-black text-sm rounded-xl text-slate-400 transition";
             } else {
                 document.getElementById('boxDeposit').classList.add('hidden');
                 document.getElementById('boxWithdraw').classList.remove('hidden');
-                document.getElementById('tabBtnWd').className = "flex-1 py-3 font-bold text-sm rounded-xl bg-sky-500 text-slate-950 transition";
-                document.getElementById('tabBtnDep').className = "flex-1 py-3 font-bold text-sm rounded-xl text-slate-400 transition";
+                document.getElementById('tabBtnWd').className = "flex-1 py-3 font-black text-sm rounded-xl bg-sky-500 text-slate-950 transition";
+                document.getElementById('tabBtnDep').className = "flex-1 py-3 font-black text-sm rounded-xl text-slate-400 transition";
             }
         }
 
-        // --- COPY UTILITY FUNCTIONS ---
         function copyText(str, label) {
             navigator.clipboard.writeText(str).then(() => {
                 const Toast = Swal.mixin({
@@ -673,7 +838,7 @@
             if (acc && acc !== '--') copyText(acc, 'เลขที่บัญชี');
         }
 
-        // --- FIREBASE AUTH STATE LISTENERS ---
+        // --- AUTH STATE LISTENERS ---
         auth.onAuthStateChanged(user => {
             if (user) {
                 currentUser = user;
@@ -682,6 +847,7 @@
                 listenUserData(user.uid);
                 listenMatches();
                 listenHistory();
+                listenAnnouncements();
             } else {
                 currentUser = null;
                 userData = null;
@@ -697,7 +863,6 @@
                 const bal = userData.balance || 0;
                 const formattedBal = '฿' + bal.toLocaleString('th-TH', {minimumFractionDigits: 2});
 
-                // Top & Sidebar UI
                 document.getElementById('txtUserBalanceHeader').innerText = formattedBal;
                 document.getElementById('sideUserBalance').innerText = formattedBal;
                 document.getElementById('homeUserBalance').innerText = formattedBal;
@@ -710,33 +875,59 @@
                 document.getElementById('sideUserId').innerText = uidTxt;
                 document.getElementById('homeUserId').innerText = uidTxt;
 
-                // Profile UI
                 document.getElementById('profUserId').innerText = userData.userId || '---';
                 document.getElementById('profFullName').innerText = userData.fullName || '---';
                 document.getElementById('profEmail').innerText = userData.email || '---';
                 document.getElementById('profBankName').innerText = userData.bankName || '---';
                 document.getElementById('profBankAccount').innerText = userData.bankAccount || '---';
 
-                // Withdraw Box UI
                 document.getElementById('wdUserBankName').innerText = userData.bankName || '---';
                 document.getElementById('wdUserBankAccount').innerText = userData.bankAccount || '---';
                 document.getElementById('wdMaxAvailable').innerText = formattedBal;
             });
 
-            // Settings listener
+            // LISTEN TO ADMIN SETTINGS
             db.ref('settings').on('value', snap => {
                 systemSettings = snap.val() || {};
-                if (systemSettings.announcement) {
-                    document.getElementById('txtAnnouncement').innerText = systemSettings.announcement;
+                
+                const annContainer = document.getElementById('announcementBarContainer');
+                const annTxt = document.getElementById('txtAnnouncement');
+                if (systemSettings.announcement && systemSettings.announcement.trim() !== "") {
+                    annTxt.innerText = systemSettings.announcement;
+                    annContainer.classList.remove('hidden');
+                } else {
+                    annTxt.innerText = "";
+                    annContainer.classList.add('hidden');
                 }
+
                 if (systemSettings.contactLink) {
-                    document.getElementById('linkContactAdminHome').href = systemSettings.contactLink;
                     document.getElementById('linkContactAdminSidebar').href = systemSettings.contactLink;
                 }
-                // Deposit Bank
-                document.getElementById('depAdminBankName').innerText = systemSettings.adminBankName || 'กรุณาติดต่อแอดมิน';
-                document.getElementById('depAdminBankAccount').innerText = systemSettings.adminBankAccount || '---';
-                document.getElementById('depAdminBankOwner').innerText = systemSettings.adminBankOwner || '---';
+
+                const minDep = systemSettings.minDeposit !== undefined ? parseFloat(systemSettings.minDeposit) : 10;
+                const maxDep = systemSettings.maxDeposit !== undefined ? parseFloat(systemSettings.maxDeposit) : 50000;
+                const minWd = systemSettings.minWithdraw !== undefined ? parseFloat(systemSettings.minWithdraw) : 10;
+                const maxWd = systemSettings.maxWithdraw !== undefined ? parseFloat(systemSettings.maxWithdraw) : 100000;
+
+                document.getElementById('txtMinMaxDepositInfo').innerText = `ขั้นต่ำ ฿${minDep.toLocaleString()}`;
+                document.getElementById('txtMinMaxWithdrawInfo').innerText = `ขั้นต่ำ ฿${minWd.toLocaleString()}`;
+
+                document.getElementById('depAmount').min = minDep;
+                document.getElementById('wdAmount').min = minWd;
+
+                if (systemSettings.walletNotice) {
+                    document.getElementById('txtWalletNoticeText').innerText = systemSettings.walletNotice;
+                }
+
+                const bName = systemSettings.adminBankName || 'กรุณาติดต่อแอดมิน';
+                const bAcc = systemSettings.adminBankAccount || '---';
+                const bOwner = systemSettings.adminBankOwner || '---';
+
+                document.getElementById('depAdminBankName').innerText = bName;
+                document.getElementById('depAdminBankAccount').innerText = bAcc;
+                document.getElementById('depAdminBankOwner').innerText = bOwner;
+
+                renderHomeAnnouncements();
             });
         }
 
@@ -751,37 +942,82 @@
             if (!currentUser) return;
             
             db.ref('bets').orderByChild('uid').equalTo(currentUser.uid).on('value', snap => {
-                renderBetHistory(snap.val() || {});
+                userBetsData = snap.val() || {};
+                renderBetHistory(userBetsData);
+                calculateUserDashboardStats(userBetsData);
+                renderUserMatches();
             });
 
             db.ref('deposits').orderByChild('uid').equalTo(currentUser.uid).on('value', snapDep => {
-                db.ref('withdrawals').orderByChild('uid').equalTo(currentUser.uid).once('value', snapWd => {
+                db.ref('withdrawals').orderByChild('uid').equalTo(currentUser.uid).on('value', snapWd => {
                     renderTransactionHistory(snapDep.val() || {}, snapWd.val() || {});
                 });
             });
         }
 
-        // --- RENDER MATCHES (DYNAMIC ACCUMULATION: ADMIN LOCK + USER BETS & SPLIT VIEW) ---
+        function listenAnnouncements() {
+            db.ref('announcements').on('value', snap => {
+                announcementsData = snap.val() || {};
+                renderAnnouncementsPage();
+                renderHomeAnnouncements();
+            });
+        }
+
+        function calculateUserDashboardStats(betsObj) {
+            let totalBetsAmt = 0;
+            let totalWinsAmt = 0;
+            let winCount = 0;
+            let lossCount = 0;
+
+            Object.values(betsObj).forEach(b => {
+                totalBetsAmt += parseFloat(b.amount || 0);
+                if (b.status === 'WIN') {
+                    totalWinsAmt += parseFloat(b.potentialPayout || 0);
+                    winCount++;
+                } else if (b.status === 'LOSE') {
+                    lossCount++;
+                }
+            });
+
+            const resolvedBets = winCount + lossCount;
+            const winRate = resolvedBets > 0 ? ((winCount / resolvedBets) * 100).toFixed(1) : 0;
+
+            document.getElementById('dashTotalBets').innerText = '฿' + totalBetsAmt.toLocaleString('th-TH', {minimumFractionDigits: 0});
+            document.getElementById('dashTotalWins').innerText = '฿' + totalWinsAmt.toLocaleString('th-TH', {minimumFractionDigits: 0});
+            document.getElementById('dashWinRate').innerText = winRate + '%';
+        }
+
+        function setMatchFilter(filter) {
+            activeMatchFilter = filter;
+            document.getElementById('btnFilterAll').className = filter === 'ALL' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
+            document.getElementById('btnFilterOpen').className = filter === 'OPEN' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
+            document.getElementById('btnFilterClosed').className = filter === 'CLOSED' ? "flex-1 sm:flex-none px-4 py-2 rounded-xl bg-rose-500 text-slate-950 transition" : "flex-1 sm:flex-none px-4 py-2 rounded-xl text-slate-400 hover:text-white transition";
+            
+            renderUserMatches();
+        }
+
+        // --- RENDER BETTING MATCHES ---
         function renderUserMatches() {
             const container = document.getElementById('userMatchesList');
             container.innerHTML = '';
             let count = 0;
 
             Object.keys(matchesData).reverse().forEach(id => {
-                count++;
                 const m = matchesData[id];
 
-                // 1. Calculate P1 Total = (Admin Locked Amount) + (Real User Bets)
+                if (activeMatchFilter === 'OPEN' && m.status !== 'OPEN') return;
+                if (activeMatchFilter === 'CLOSED' && m.status === 'OPEN') return;
+
+                count++;
+
                 let p1AdminLock = parseFloat(m.overrideP1Total || 0);
                 let p1UserBets = parseFloat(m.p1BetTotal || 0);
                 let p1Total = p1AdminLock + p1UserBets;
 
-                // 2. Calculate P2 Total = (Admin Locked Amount) + (Real User Bets)
                 let p2AdminLock = parseFloat(m.overrideP2Total || 0);
                 let p2UserBets = parseFloat(m.p2BetTotal || 0);
                 let p2Total = p2AdminLock + p2UserBets;
 
-                // 3. Dynamic Ratio & Percentages Calculation
                 let totalPool = p1Total + p2Total;
                 let p1Pct = totalPool > 0 ? Math.round((p1Total / totalPool) * 100) : 50;
                 let p2Pct = 100 - p1Pct;
@@ -789,128 +1025,237 @@
                 const isOpen = m.status === 'OPEN';
                 const roomId = m.roomId || 'รอเปิดห้อง';
                 const roomPass = m.roomPass || 'รอเปิดห้อง';
+                const activityTitle = m.title || m.activityName || 'รายการแข่งขัน E-Sports';
+
+                const myBetsOnMatch = Object.values(userBetsData).filter(b => b.matchId === id);
+                let myBetSide = null;
+                let myBetTotalAmount = 0;
+
+                if (myBetsOnMatch.length > 0) {
+                    myBetSide = myBetsOnMatch[0].side;
+                    myBetTotalAmount = myBetsOnMatch.reduce((sum, item) => sum + parseFloat(item.amount || 0), 0);
+                }
+
+                let p1ButtonHtml = '';
+                if (myBetSide === 'p1') {
+                    p1ButtonHtml = `
+                        <button onclick="triggerBetPopup('${id}', 'p1', '${m.player1}', ${m.p1Multiplier})" ${!isOpen ? 'disabled' : ''} 
+                            class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/30 active:scale-[0.98] font-cyber uppercase tracking-wider border-2 border-emerald-300">
+                            ✓ แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
+                        </button>`;
+                } else if (myBetSide === 'p2') {
+                    p1ButtonHtml = `
+                        <button disabled class="w-full py-2.5 bg-slate-900/80 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed">
+                            <i class="fa-solid fa-lock"></i> แทง Red แล้ว
+                        </button>`;
+                } else {
+                    p1ButtonHtml = `
+                        <button onclick="triggerBetPopup('${id}', 'p1', '${m.player1}', ${m.p1Multiplier})" ${!isOpen ? 'disabled' : ''} 
+                            class="w-full py-2.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black rounded-xl text-xs transition shadow-md shadow-sky-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider">
+                            ${isOpen ? 'แทง ' + m.player1 : 'ปิดรับ'}
+                        </button>`;
+                }
+
+                let p2ButtonHtml = '';
+                if (myBetSide === 'p2') {
+                    p2ButtonHtml = `
+                        <button onclick="triggerBetPopup('${id}', 'p2', '${m.player2}', ${m.p2Multiplier})" ${!isOpen ? 'disabled' : ''} 
+                            class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-emerald-500/30 active:scale-[0.98] font-cyber uppercase tracking-wider border-2 border-emerald-300">
+                            ✓ แทงแล้ว (฿${myBetTotalAmount.toLocaleString()})
+                        </button>`;
+                } else if (myBetSide === 'p1') {
+                    p2ButtonHtml = `
+                        <button disabled class="w-full py-2.5 bg-slate-900/80 text-slate-500 font-bold rounded-xl text-xs border border-slate-800 cursor-not-allowed">
+                            <i class="fa-solid fa-lock"></i> แทง Blue แล้ว
+                        </button>`;
+                } else {
+                    p2ButtonHtml = `
+                        <button onclick="triggerBetPopup('${id}', 'p2', '${m.player2}', ${m.p2Multiplier})" ${!isOpen ? 'disabled' : ''} 
+                            class="w-full py-2.5 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-black rounded-xl text-xs transition shadow-md shadow-rose-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 font-cyber uppercase tracking-wider">
+                            ${isOpen ? 'แทง ' + m.player2 : 'ปิดรับ'}
+                        </button>`;
+                }
 
                 container.innerHTML += `
-                    <div class="glass-card rounded-3xl overflow-hidden border border-slate-800/90 shadow-2xl relative">
-                        <!-- Card Header Bar -->
-                        <div class="bg-slate-950/80 px-5 py-4 border-b border-slate-800 flex flex-wrap justify-between items-center gap-3">
+                    <div class="glass-card-neon p-4 md:p-5 rounded-3xl space-y-4 border border-cyan-500/30 relative">
+                        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800/80 pb-3">
+                            <h3 class="text-lg md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-400 to-rose-400 font-cyber tracking-wide">
+                                ${activityTitle}
+                            </h3>
+
                             <div class="flex items-center gap-2">
-                                <span class="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 font-extrabold text-xs rounded-xl uppercase tracking-wider flex items-center gap-1.5">
-                                    <i class="fa-solid fa-trophy text-amber-400"></i> ${m.title}
-                                </span>
-                                <span class="px-2.5 py-1 text-xs font-bold rounded-xl border ${isOpen ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'} flex items-center gap-1.5">
+                                <span class="px-3 py-1 text-xs font-bold rounded-xl border ${isOpen ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30'} flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full ${isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}"></span>
                                     ${isOpen ? 'เปิดเดิมพัน' : 'ปิดรับเดิมพัน'}
                                 </span>
                             </div>
+                        </div>
 
-                            <!-- Room & Pass Info -->
-                            <div class="flex items-center gap-2 text-xs font-mono">
-                                <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center gap-2">
-                                    <span class="text-slate-400 font-bold">เลขห้อง:</span>
-                                    <span class="text-amber-400 font-black">${roomId}</span>
-                                    ${roomId !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomId}', 'เลขห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
-                                </div>
-                                <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center gap-2">
-                                    <span class="text-slate-400 font-bold">รหัสผ่าน:</span>
-                                    <span class="text-amber-400 font-black">${roomPass}</span>
-                                    ${roomPass !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomPass}', 'รหัสห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
-                                </div>
+                        <div class="flex flex-wrap items-center justify-between bg-slate-950/80 px-3.5 py-2 rounded-2xl border border-slate-800 text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400 font-bold">เลขห้อง:</span>
+                                <span class="text-cyan-400 font-black">${roomId}</span>
+                                ${roomId !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomId}', 'เลขห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400 font-bold">รหัสผ่าน:</span>
+                                <span class="text-cyan-400 font-black">${roomPass}</span>
+                                ${roomPass !== 'รอเปิดห้อง' ? `<button onclick="copyText('${roomPass}', 'รหัสห้อง')" class="text-slate-400 hover:text-white transition"><i class="fa-regular fa-copy"></i></button>` : ''}
                             </div>
                         </div>
 
-                        <!-- 2-SIDE SPLIT BATTLE CONTAINER -->
-                        <div class="p-5 md:p-6 space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
-                                <!-- VS Badge in Center -->
-                                <div class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-slate-950 border-2 border-amber-500/60 rounded-full items-center justify-center font-black text-amber-400 text-xs shadow-xl z-20 shadow-amber-500/20">
-                                    VS
-                                </div>
-
-                                <!-- TEAM BLUE / LEFT (P1) -->
-                                <div class="relative bg-gradient-to-br from-sky-950/40 via-slate-900 to-slate-950 p-5 rounded-2xl border border-sky-500/30 space-y-4 flex flex-col justify-between overflow-hidden group hover:border-sky-400/60 transition">
-                                    <div class="space-y-3 relative z-10">
-                                        <div class="flex justify-between items-start">
-                                            <div>
-                                                <span class="text-[10px] text-sky-400 font-black tracking-widest uppercase bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20">TEAM BLUE</span>
-                                                <h3 class="text-xl font-black text-white mt-1 group-hover:text-sky-300 transition">${m.player1}</h3>
-                                            </div>
-                                            <div class="text-right">
-                                                <span class="text-[11px] text-slate-400 block font-bold">อัตราจ่าย</span>
-                                                <span class="text-2xl font-mono font-black text-sky-400">x${m.p1Multiplier}</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800/80 flex justify-between items-center text-xs">
-                                            <span class="text-slate-400 font-bold">ยอดวางเดิมพันรวม</span>
-                                            <span class="font-mono font-black text-sky-300 text-sm">฿${p1Total.toLocaleString()}</span>
-                                        </div>
-                                    </div>
-
-                                    <button onclick="triggerBetPopup('${id}', 'p1', '${m.player1}', ${m.p1Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                                        class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-black rounded-xl text-sm transition shadow-lg shadow-sky-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 disabled:shadow-none uppercase tracking-wider relative z-10">
-                                        ${isOpen ? 'แทงฝั่ง ' + m.player1 : 'ปิดรับเดิมพัน'}
-                                    </button>
-                                </div>
-
-                                <!-- TEAM RED / RIGHT (P2) -->
-                                <div class="relative bg-gradient-to-bl from-rose-950/40 via-slate-900 to-slate-950 p-5 rounded-2xl border border-rose-500/30 space-y-4 flex flex-col justify-between overflow-hidden group hover:border-rose-400/60 transition">
-                                    <div class="space-y-3 relative z-10">
-                                        <div class="flex justify-between items-start">
-                                            <div>
-                                                <span class="text-[10px] text-rose-400 font-black tracking-widest uppercase bg-rose-500/10 px-2.5 py-1 rounded-lg border border-rose-500/20">TEAM RED</span>
-                                                <h3 class="text-xl font-black text-white mt-1 group-hover:text-rose-300 transition">${m.player2}</h3>
-                                            </div>
-                                            <div class="text-right">
-                                                <span class="text-[11px] text-slate-400 block font-bold">อัตราจ่าย</span>
-                                                <span class="text-2xl font-mono font-black text-rose-400">x${m.p2Multiplier}</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-800/80 flex justify-between items-center text-xs">
-                                            <span class="text-slate-400 font-bold">ยอดวางเดิมพันรวม</span>
-                                            <span class="font-mono font-black text-rose-300 text-sm">฿${p2Total.toLocaleString()}</span>
-                                        </div>
-                                    </div>
-
-                                    <button onclick="triggerBetPopup('${id}', 'p2', '${m.player2}', ${m.p2Multiplier})" ${!isOpen ? 'disabled' : ''} 
-                                        class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-black rounded-xl text-sm transition shadow-lg shadow-rose-500/20 active:scale-[0.98] disabled:bg-slate-800 disabled:text-slate-600 disabled:shadow-none uppercase tracking-wider relative z-10">
-                                        ${isOpen ? 'แทงฝั่ง ' + m.player2 : 'ปิดรับเดิมพัน'}
-                                    </button>
-                                </div>
+                        <div class="grid grid-cols-2 gap-3 relative pt-1">
+                            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 bg-slate-950 border-2 border-cyan-400 rounded-full flex items-center justify-center font-black text-cyan-300 text-[10px] shadow-lg shadow-cyan-500/20 z-10 font-cyber">
+                                VS
                             </div>
 
-                            <!-- BEAUTIFIED NEON PERCENTAGE BAR -->
-                            <div class="space-y-2 pt-1">
-                                <div class="flex justify-between items-center text-xs font-black">
-                                    <span class="text-sky-400 flex items-center gap-1.5 font-mono">
-                                        <i class="fa-solid fa-chart-pie"></i> ${m.player1} (${p1Pct}%)
-                                    </span>
-                                    <span class="text-rose-400 flex items-center gap-1.5 font-mono">
-                                        (${p2Pct}%) ${m.player2} <i class="fa-solid fa-chart-pie"></i>
-                                    </span>
+                            <div class="bg-gradient-to-b from-sky-950/80 via-slate-900 to-slate-950 p-3.5 md:p-4 rounded-2xl border border-sky-500/50 flex flex-col justify-between space-y-3 relative overflow-hidden group hover:border-sky-300 transition">
+                                <div class="space-y-1 text-left">
+                                    <span class="text-[9px] font-cyber font-black text-sky-400 uppercase tracking-widest bg-sky-500/20 px-2 py-0.5 rounded border border-sky-500/30 inline-block">TEAM BLUE</span>
+                                    <h4 class="text-base md:text-lg font-black text-sky-300 text-glow-cyan truncate mt-0.5 tracking-wide">${m.player1}</h4>
+                                    
+                                    <div class="flex justify-between items-baseline pt-1">
+                                        <span class="text-[10px] text-slate-400 font-bold">อัตราจ่าย:</span>
+                                        <span class="text-base md:text-lg font-mono font-black text-sky-400">x${m.p1Multiplier}</span>
+                                    </div>
+                                    <div class="flex justify-between items-baseline text-[10px] text-slate-400 border-t border-sky-500/20 pt-1">
+                                        <span>ยอดรวมฝั่งนี้:</span>
+                                        <span class="font-mono text-sky-300 font-bold">฿${p1Total.toLocaleString()}</span>
+                                    </div>
                                 </div>
-                                
-                                <div class="w-full bg-slate-950 p-1 rounded-full border border-slate-800/80 shadow-inner flex overflow-hidden">
-                                    <div class="h-3 rounded-l-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 transition-all duration-500 shadow-sm shadow-sky-500/50" style="width: ${p1Pct}%"></div>
-                                    <div class="h-3 rounded-r-full bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 transition-all duration-500 shadow-sm shadow-rose-500/50" style="width: ${p2Pct}%"></div>
+                                ${p1ButtonHtml}
+                            </div>
+
+                            <div class="bg-gradient-to-b from-rose-950/80 via-slate-900 to-slate-950 p-3.5 md:p-4 rounded-2xl border border-rose-500/50 flex flex-col justify-between space-y-3 relative overflow-hidden group hover:border-rose-300 transition">
+                                <div class="space-y-1 text-right">
+                                    <span class="text-[9px] font-cyber font-black text-rose-400 uppercase tracking-widest bg-rose-500/20 px-2 py-0.5 rounded border border-rose-500/30 inline-block">TEAM RED</span>
+                                    <h4 class="text-base md:text-lg font-black text-rose-400 text-glow-rose truncate mt-0.5 tracking-wide">${m.player2}</h4>
+
+                                    <div class="flex justify-between items-baseline pt-1">
+                                        <span class="text-[10px] text-slate-400 font-bold">อัตราจ่าย:</span>
+                                        <span class="text-base md:text-lg font-mono font-black text-rose-400">x${m.p2Multiplier}</span>
+                                    </div>
+                                    <div class="flex justify-between items-baseline text-[10px] text-slate-400 border-t border-rose-500/20 pt-1">
+                                        <span>ยอดรวมฝั่งนี้:</span>
+                                        <span class="font-mono text-rose-300 font-bold">฿${p2Total.toLocaleString()}</span>
+                                    </div>
                                 </div>
+                                ${p2ButtonHtml}
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 pt-1">
+                            <div class="flex justify-between items-center text-[10px] font-bold">
+                                <span class="text-sky-400 font-mono">${p1Pct}%</span>
+                                <span class="text-slate-500 text-[9px]">สัดส่วนเงินเดิมพันสองฝั่ง</span>
+                                <span class="text-rose-400 font-mono">${p2Pct}%</span>
+                            </div>
+                            <div class="w-full bg-slate-950 p-0.5 rounded-full border border-slate-800 flex overflow-hidden h-2.5">
+                                <div class="h-full rounded-l-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-500" style="width: ${p1Pct}%"></div>
+                                <div class="h-full rounded-r-full bg-gradient-to-r from-rose-500 to-red-500 transition-all duration-500" style="width: ${p2Pct}%"></div>
                             </div>
                         </div>
                     </div>`;
             });
 
-            if (count === 0) container.innerHTML = `<div class="glass-card p-10 text-center text-slate-500 text-sm rounded-3xl">ยังไม่มีการแข่งขันที่เปิดรับเดิมพันในขณะนี้</div>`;
+            if (count === 0) container.innerHTML = `<div class="glass-card p-10 text-center text-slate-500 text-sm rounded-3xl">ไม่มีรายการแข่งขันตามตัวกรองที่เลือก</div>`;
         }
 
-        // --- BET POPUP WITH QUICK BUTTONS & REALTIME CALCULATION ---
+        // --- RENDER ANNOUNCEMENTS (หน้าหลัก & หน้าประกาศ) ---
+        function getAnnouncementsList() {
+            let list = [];
+            if (announcementsData && Object.keys(announcementsData).length > 0) {
+                Object.keys(announcementsData).forEach(id => {
+                    list.push({ id, ...announcementsData[id] });
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            } else if (systemSettings.announcement && systemSettings.announcement.trim() !== '') {
+                list.push({
+                    id: 'sys_ann',
+                    title: 'ประกาศสำคัญจากระบบ FFRS WIN',
+                    content: systemSettings.announcement,
+                    createdAt: Date.now()
+                });
+            }
+            return list;
+        }
+
+        function renderHomeAnnouncements() {
+            const container = document.getElementById('homeAnnouncementsList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const list = getAnnouncementsList();
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="glass-card p-6 text-center text-slate-500 text-xs rounded-2xl">ยังไม่มีประกาศใหม่ในขณะนี้</div>`;
+                return;
+            }
+
+            // แสดงเฉพาะประกาศ 3 รายการล่าสุดในหน้าหลัก
+            list.slice(0, 3).forEach(ann => {
+                const dateStr = ann.createdAt ? new Date(ann.createdAt).toLocaleString('th-TH') : 'อัปเดตล่าสุด';
+                container.innerHTML += `
+                    <div class="glass-card p-4 rounded-2xl space-y-2 border border-amber-500/20 hover:border-amber-500/40 transition">
+                        <div class="flex justify-between items-center border-b border-slate-800/80 pb-2">
+                            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn text-amber-400"></i> ${ann.title || 'ประกาศจากแอดมิน'}
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-mono"><i class="fa-regular fa-clock mr-1"></i> ${dateStr}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line font-medium pt-0.5">
+                            ${ann.content || ''}
+                        </p>
+                    </div>`;
+            });
+        }
+
+        function renderAnnouncementsPage() {
+            const container = document.getElementById('announcementsListContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const list = getAnnouncementsList();
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="glass-card p-10 text-center text-slate-500 text-sm rounded-3xl">ยังไม่มีประกาศข่าวสารในขณะนี้</div>`;
+                return;
+            }
+
+            list.forEach(ann => {
+                const dateStr = ann.createdAt ? new Date(ann.createdAt).toLocaleString('th-TH') : 'อัปเดตล่าสุด';
+                container.innerHTML += `
+                    <div class="glass-card p-5 md:p-6 rounded-3xl space-y-3 border border-amber-500/20 hover:border-amber-500/40 transition">
+                        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800/80 pb-3">
+                            <span class="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-xl font-bold text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn text-amber-400"></i> ${ann.title || 'ประกาศจากแอดมิน'}
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono"><i class="fa-regular fa-clock mr-1"></i> ${dateStr}</span>
+                        </div>
+                        <p class="text-sm md:text-base text-slate-200 leading-relaxed whitespace-pre-line font-medium pt-1">
+                            ${ann.content || ''}
+                        </p>
+                    </div>`;
+            });
+        }
+
+        // --- BET POPUP MODAL WITH SINGLE-SIDE VALIDATION ---
         function triggerBetPopup(matchId, side, teamName, odds) {
             if (!userData) return Swal.fire('แจ้งเตือน', 'กรุณาเข้าสู่ระบบก่อนทำการเดิมพัน', 'warning');
+
+            const existingBets = Object.values(userBetsData).filter(b => b.matchId === matchId);
+            if (existingBets.length > 0) {
+                const currentSide = existingBets[0].side;
+                if (currentSide !== side) {
+                    return Swal.fire('ข้อผิดพลาด', 'คุณสามารถเดิมพันได้เพียง 1 ฝั่งเท่านั้นต่อการแข่งขัน (ไม่สามารถแทงสลับฝั่งได้)', 'warning');
+                }
+            }
+
             const userBal = userData.balance || 0;
             const isP1 = side === 'p1';
 
             Swal.fire({
-                title: `<span class="${isP1 ? 'text-sky-400' : 'text-rose-400'}">เดิมพันฝั่ง: ${teamName}</span>`,
+                title: `<span class="${isP1 ? 'text-sky-400' : 'text-rose-400'} font-cyber">เดิมพันฝั่ง: ${teamName}</span>`,
                 html: `
                     <div class="space-y-4 text-left text-sm py-2">
                         <div class="bg-slate-900 p-3.5 rounded-2xl border border-slate-800 flex justify-between items-center">
@@ -927,12 +1272,11 @@
                             <label class="text-xs text-slate-300 font-bold block mb-1 text-center">ระบุยอดเงินแทง (บาท)</label>
                             <input id="swalBetInput" type="number" min="1" max="${userBal}" placeholder="0" class="swal2-input" oninput="calculateBetPayout(${odds})">
                             
-                            <!-- Quick choice amount buttons -->
-                            <div class="grid grid-cols-4 gap-2 mt-2">
-                                <button type="button" onclick="setQuickBet(100, ${odds})" class="py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-mono font-bold rounded-xl border border-slate-700">+100</button>
-                                <button type="button" onclick="setQuickBet(500, ${odds})" class="py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-mono font-bold rounded-xl border border-slate-700">+500</button>
-                                <button type="button" onclick="setQuickBet(1000, ${odds})" class="py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-mono font-bold rounded-xl border border-slate-700">+1,000</button>
-                                <button type="button" onclick="setQuickBet(${userBal}, ${odds})" class="py-1.5 bg-amber-500/20 text-amber-400 text-xs font-mono font-bold rounded-xl border border-amber-500/30">หมดตูด</button>
+                            <div class="grid grid-cols-4 gap-2 mt-3">
+                                <button type="button" onclick="addQuickBet(100, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+100</button>
+                                <button type="button" onclick="addQuickBet(500, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+500</button>
+                                <button type="button" onclick="addQuickBet(1000, ${odds}, ${userBal})" class="py-2 bg-slate-900 hover:bg-slate-800 text-cyan-400 text-xs font-mono font-bold rounded-xl border border-cyan-500/30">+1,000</button>
+                                <button type="button" onclick="setAllInBet(${odds}, ${userBal})" class="py-2 bg-amber-500/20 text-amber-400 text-xs font-mono font-bold rounded-xl border border-amber-500/40">แทงหมดตัว</button>
                             </div>
                         </div>
 
@@ -967,9 +1311,18 @@
             });
         }
 
-        function setQuickBet(val, odds) {
+        function addQuickBet(val, odds, maxBal) {
             const input = document.getElementById('swalBetInput');
-            input.value = val;
+            let current = parseFloat(input.value) || 0;
+            let nextVal = current + val;
+            if (nextVal > maxBal) nextVal = maxBal;
+            input.value = nextVal;
+            calculateBetPayout(odds);
+        }
+
+        function setAllInBet(odds, maxBal) {
+            const input = document.getElementById('swalBetInput');
+            input.value = maxBal;
             calculateBetPayout(odds);
         }
 
@@ -981,13 +1334,16 @@
 
         async function submitBet(matchId, side, teamName, amount, odds) {
             try {
-                // Deduct balance
+                const existingBets = Object.values(userBetsData).filter(b => b.matchId === matchId);
+                if (existingBets.length > 0 && existingBets[0].side !== side) {
+                    return Swal.fire('ข้อผิดพลาด', 'คุณสามารถแทงได้เพียง 1 ฝั่งต่อห้องแข่งขันเท่านั้น', 'warning');
+                }
+
                 await db.ref('users/' + currentUser.uid + '/balance').transaction(cur => (cur || 0) - amount);
 
-                // Bet Record
                 const newBet = {
                     matchId: matchId,
-                    matchTitle: matchesData[matchId]?.title || 'รายการแข่งขัน',
+                    matchTitle: matchesData[matchId]?.title || matchesData[matchId]?.activityName || 'รายการแข่งขัน',
                     uid: currentUser.uid,
                     userId: userData.userId,
                     side: side,
@@ -1000,7 +1356,6 @@
                 };
                 await db.ref('bets').push(newBet);
 
-                // Update total bet pool (Accumulate to user bet pool)
                 const field = side === 'p1' ? 'p1BetTotal' : 'p2BetTotal';
                 await db.ref('matches/' + matchId + '/' + field).transaction(cur => (cur || 0) + amount);
 
@@ -1013,7 +1368,6 @@
                     showConfirmButton: false
                 });
 
-                // Auto Redirection to Bet History
                 switchView('viewHistoryBetting');
 
             } catch (err) {
@@ -1021,7 +1375,18 @@
             }
         }
 
-        // --- AUTH HANDLERS ---
+        function setDepAmount(amt) {
+            document.getElementById('depAmount').value = amt;
+        }
+
+        function setWdAmount(amt) {
+            if (amt === 'ALL') {
+                document.getElementById('wdAmount').value = userData?.balance || 0;
+            } else {
+                document.getElementById('wdAmount').value = amt;
+            }
+        }
+
         async function handleLogin(e) {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value;
@@ -1063,10 +1428,32 @@
             }
         }
 
+        // --- FIXED LOGOUT FUNCTION (แก้ไขปุ่มออกจากระบบด้วย SweetAlert2) ---
         async function handleLogout() {
-            if (confirm('คุณต้องการออกจากระบบใช่หรือไม่?')) {
-                await auth.signOut();
-                location.reload();
+            const res = await Swal.fire({
+                title: 'ออกจากระบบ',
+                text: 'คุณต้องการออกจากระบบใช่หรือไม่?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'ออกจากระบบ',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#f43f5e',
+                cancelButtonColor: '#334155'
+            });
+
+            if (res.isConfirmed) {
+                try {
+                    await auth.signOut();
+                    await Swal.fire({
+                        icon: 'success',
+                        title: 'ออกจากระบบเรียบร้อย',
+                        timer: 1200,
+                        showConfirmButton: false
+                    });
+                    location.reload();
+                } catch (err) {
+                    Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+                }
             }
         }
 
@@ -1087,19 +1474,15 @@
             }
         }
 
-        // --- DEPOSIT & WITHDRAW SUBMIT HANDLERS ---
-        function setWdAmount(amt) {
-            if (amt === 'ALL') {
-                document.getElementById('wdAmount').value = userData?.balance || 0;
-            } else {
-                document.getElementById('wdAmount').value = amt;
-            }
-        }
-
+        // --- SUBMIT DEPOSIT & WITHDRAW ---
         async function handleDepositSubmit(e) {
             e.preventDefault();
             const amt = parseFloat(document.getElementById('depAmount').value);
-            if (!amt || amt <= 0) return;
+            const minDep = systemSettings.minDeposit !== undefined ? parseFloat(systemSettings.minDeposit) : 10;
+            const maxDep = systemSettings.maxDeposit !== undefined ? parseFloat(systemSettings.maxDeposit) : 50000;
+
+            if (!amt || amt < minDep) return Swal.fire('แจ้งเตือน', `ฝากเงินขั้นต่ำ ${minDep.toLocaleString()} บาท`, 'warning');
+            if (amt > maxDep) return Swal.fire('แจ้งเตือน', `ฝากเงินสูงสุดไม่เกิน ${maxDep.toLocaleString()} บาท`, 'warning');
 
             const depObj = {
                 uid: currentUser.uid,
@@ -1116,7 +1499,7 @@
             await Swal.fire({
                 icon: 'success',
                 title: 'แจ้งโอนเงินเรียบร้อย',
-                text: 'กำลังนำคุณไปยังหน้าประวัติการฝากถอน...',
+                text: 'ระบบกำลังตรวจสอบยอดและอนุมัติยอดเงิน',
                 timer: 1500,
                 showConfirmButton: false
             });
@@ -1127,7 +1510,11 @@
         async function handleWithdrawSubmit(e) {
             e.preventDefault();
             const amt = parseFloat(document.getElementById('wdAmount').value);
-            if (!amt || amt < 100) return Swal.fire('แจ้งเตือน', 'ถอนเงินขั้นต่ำ 100 บาท', 'warning');
+            const minWd = systemSettings.minWithdraw !== undefined ? parseFloat(systemSettings.minWithdraw) : 10;
+            const maxWd = systemSettings.maxWithdraw !== undefined ? parseFloat(systemSettings.maxWithdraw) : 100000;
+
+            if (!amt || amt < minWd) return Swal.fire('แจ้งเตือน', `ถอนเงินขั้นต่ำ ${minWd.toLocaleString()} บาท`, 'warning');
+            if (amt > maxWd) return Swal.fire('แจ้งเตือน', `ถอนเงินสูงสุดไม่เกิน ${maxWd.toLocaleString()} บาท`, 'warning');
             if (amt > (userData.balance || 0)) return Swal.fire('แจ้งเตือน', 'ยอดเงินคงเหลือของคุณไม่พอ', 'warning');
 
             await db.ref('users/' + currentUser.uid + '/balance').transaction(cur => (cur || 0) - amt);
@@ -1149,7 +1536,7 @@
             await Swal.fire({
                 icon: 'success',
                 title: 'ส่งคำขอถอนเงินสำเร็จ',
-                text: 'กำลังนำคุณไปยังหน้าประวัติการฝากถอน...',
+                text: 'กำลังดำเนินการโอนเข้าบัญชีของคุณ',
                 timer: 1500,
                 showConfirmButton: false
             });
@@ -1157,7 +1544,6 @@
             switchView('viewHistoryTransactions');
         }
 
-        // --- RENDER HISTORIES ---
         function renderBetHistory(bets) {
             const box = document.getElementById('betHistoryContainer');
             box.innerHTML = '';
@@ -1179,7 +1565,7 @@
                         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                             <div>
                                 <h4 class="font-bold text-white text-base">${b.matchTitle}</h4>
-                                <p class="text-xs text-slate-300">ฝั่งที่แทง: <b class="text-amber-400">${b.teamName}</b> (คูณ x${b.multiplier})</p>
+                                <p class="text-xs text-slate-300">ฝั่งที่แทง: <b class="text-cyan-400">${b.teamName}</b> (คูณ x${b.multiplier})</p>
                             </div>
                             <div class="text-left sm:text-right">
                                 <span class="text-xs text-slate-400 block">ยอดแทง: <b class="text-white font-mono">฿${b.amount.toLocaleString()}</b></span>
@@ -1192,6 +1578,7 @@
             if (count === 0) box.innerHTML = `<div class="glass-card p-10 text-center text-slate-500 text-sm rounded-3xl">ยังไม่มีประวัติการเดิมพัน</div>`;
         }
 
+        // --- RENDER TRANSACTION HISTORY ---
         function renderTransactionHistory(deposits, withdrawals) {
             const tbody = document.getElementById('txHistoryTable');
             tbody.innerHTML = '';
@@ -1203,22 +1590,33 @@
             items.sort((a, b) => b.createdAt - a.createdAt);
 
             items.forEach(item => {
-                let typeBadge = item.type === 'DEP' ? '<span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-xl border border-emerald-500/30">ฝากเงิน</span>' : '<span class="px-3 py-1 bg-sky-500/20 text-sky-400 font-bold text-xs rounded-xl border border-sky-500/30">ถอนเงิน</span>';
+                let typeBadge = item.type === 'DEP' 
+                    ? '<span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-xl border border-emerald-500/30">ฝากเงิน</span>' 
+                    : '<span class="px-3 py-1 bg-sky-500/20 text-sky-400 font-bold text-xs rounded-xl border border-sky-500/30">ถอนเงิน</span>';
                 
-                let statusBadge = '<span class="px-3 py-1 bg-amber-500/10 text-amber-400 font-bold text-xs rounded-full border border-amber-500/30">รออนุมัติ</span>';
-                if (item.status === 'APPROVED') statusBadge = '<span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/30">อนุมัติแล้ว</span>';
-                if (item.status === 'REJECTED') statusBadge = '<span class="px-3 py-1 bg-rose-500/10 text-rose-400 font-bold text-xs rounded-full border border-rose-500/30">ถูกปฏิเสธ</span>';
+                let accountDetails = item.type === 'WD' 
+                    ? `<div class="text-xs leading-relaxed">
+                         <span class="text-amber-300 font-bold block">${item.bankName || userData?.bankName || 'ธนาคาร'}</span>
+                         <span class="font-mono text-slate-300 block">${item.bankAccount || userData?.bankAccount || '---'}</span>
+                         <span class="text-slate-400 text-[11px] block">${item.fullName || userData?.fullName || ''}</span>
+                       </div>`
+                    : `<span class="text-xs text-slate-400">โอนเข้าบัญชีระบบ</span>`;
+
+                let statusBadge = '<span class="px-3 py-1 bg-amber-500/10 text-amber-400 font-bold text-xs rounded-full border border-amber-500/30"><i class="fa-solid fa-spinner animate-spin mr-1"></i> รออนุมัติ</span>';
+                if (item.status === 'APPROVED') statusBadge = '<span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 font-bold text-xs rounded-full border border-emerald-500/30"><i class="fa-solid fa-circle-check mr-1"></i> อนุมัติแล้ว</span>';
+                if (item.status === 'REJECTED') statusBadge = '<span class="px-3 py-1 bg-rose-500/10 text-rose-400 font-bold text-xs rounded-full border border-rose-500/30"><i class="fa-solid fa-circle-xmark mr-1"></i> ถูกปฏิเสธ</span>';
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-900/40 border-b border-slate-800/40">
                         <td class="p-4 text-xs font-mono text-slate-400">${new Date(item.createdAt).toLocaleString('th-TH')}</td>
                         <td class="p-4">${typeBadge}</td>
+                        <td class="p-4">${accountDetails}</td>
                         <td class="p-4 font-mono font-bold ${item.type === 'DEP' ? 'text-emerald-400' : 'text-sky-400'} text-base">฿${item.amount.toLocaleString()}</td>
                         <td class="p-4 text-center">${statusBadge}</td>
                     </tr>`;
             });
 
-            if (items.length === 0) tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-slate-500 text-xs">ยังไม่มีประวัติการฝากหรือถอนเงิน</td></tr>`;
+            if (items.length === 0) tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-500 text-xs">ยังไม่มีประวัติการฝากหรือถอนเงิน</td></tr>`;
         }
     </script>
 </body>
